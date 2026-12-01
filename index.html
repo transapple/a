@@ -1,1327 +1,352 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Excel Examination Services</title>
-<meta name="description" content="Excel Examination Services">
-<meta name="theme-color" content="#0d1f4e">
-<script>
-/* Install gate: runs before first paint. Adds pg-on only when NOT already running as an installed app. */
-(function(){try{var d=document.documentElement,m=window.matchMedia,c=false,
-s=!!(m&&(m("(display-mode: standalone)").matches||m("(display-mode: fullscreen)").matches||m("(display-mode: minimal-ui)").matches))||navigator.standalone===true;
-try{c=!!sessionStorage.getItem("pgContinue")}catch(e){}
-if(!s&&!c)d.classList.add("pg-on")}catch(e){}})();
-</script>
-<style>
-/* Install gate (shown only while html.pg-on is set) */
-#pgGate{display:none}
-html.pg-on{overflow:hidden}
-html.pg-on body>:not(#pgGate){visibility:hidden}
-html.pg-on #pgGate{display:flex;visibility:visible;position:fixed;inset:0;z-index:2147483000;flex-direction:column;align-items:center;justify-content:center;
-  padding:32px 24px calc(32px + env(safe-area-inset-bottom));background:#F0F1F6;color:#1A1D27;text-align:center;overflow:auto;
-  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-#pgGate .pg-logo{width:112px;height:112px;border-radius:26px;object-fit:cover;display:block;box-shadow:0 10px 30px rgba(20,23,35,.28)}
-#pgGate .pg-name{margin:22px 0 32px;font-size:1.75rem;font-weight:800;line-height:1.2;letter-spacing:-.02em;color:inherit}
-#pgGate .pg-install{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:min(100%,320px);min-height:52px;padding:0 24px;border:0;border-radius:14px;
-  background:#0d1f4e;color:#fff;font-family:inherit;font-size:1rem;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 8px 22px rgba(13,31,78,.35)}
-#pgGate .pg-install:disabled{opacity:.7;cursor:default}
-#pgGate .pg-msg{margin:16px 0 0;max-width:320px;font-size:.9rem;line-height:1.5;color:#666C7D}
-#pgGate .pg-msg[hidden]{display:none}
-#pgGate .pg-continue{margin-top:14px;padding:12px 16px;border:0;background:none;font-family:inherit;font-size:.92rem;font-weight:600;line-height:1.2;color:#d9a521;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-#pgGate button:focus-visible{outline:2px solid #d9a521;outline-offset:3px}
-</style>
-<link rel="manifest" href="manifest.json">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Excel">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Little Star Nursery and Primary School</title>
+<meta name="description" content="Little Star Nursery and Primary School: a caring, joyful school for children from Baby Class to Primary 5.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
- --bg:#f7f8fc;--card:#fff;--ink:#151827;--muted:#7b8191;--line:#e8eaf0;
- --nav:#0d1224;--purple:#6c5ce7;--purple2:#8b7cf5;--green:#1bb88a;
- --shadow:0 18px 50px rgba(20,25,45,.07);--radius:22px;
+  --ink:#1b2a5c; --text:#34406b; --muted:#66709a; --bg:#f6faff; --card:#fff; --line:#dfe8f7;
+  --star:#ffc233; --star-ink:#4a3600; --coral:#ff6b5b; --mint:#2fb592; --sky:#e6f1ff; --violet:#7a5cf0;
+  --shadow:0 10px 30px rgba(27,42,92,.10);
+  --head:"Baloo 2","Trebuchet MS",system-ui,sans-serif; --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,select{font:inherit}button{cursor:pointer}
-.app{min-height:100vh;display:flex}
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:246px;background:var(--nav);color:#fff;padding:22px 15px;z-index:30}
-.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 32px}.brand b{font-size:17px}.brand small{display:block;color:#8e96aa;font-size:11px;margin-top:2px}
-.logo{width:41px;height:41px;border-radius:13px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;box-shadow:0 9px 25px #0002}.logo img{width:100%;height:100%;object-fit:contain;padding:3px;box-sizing:border-box}
-.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#9ca5ba;text-align:left;padding:12px 13px;border-radius:13px;display:flex;gap:12px;align-items:center}.nav button span{width:22px;text-align:center;font-size:17px}.nav button.active,.nav button:hover{background:#fff10;color:#fff}
-.sideUpload{width:100%;margin-top:22px;padding:13px;border-radius:13px;border:1px solid #ffffff18;background:linear-gradient(135deg,#7567f2,#6657dc);color:#fff;font-weight:750;box-shadow:0 10px 25px #5f51d530}
-.sidefoot{position:absolute;left:15px;right:15px;bottom:18px;padding:13px;border-radius:15px;background:#ffffff09;border:1px solid #ffffff0e;color:#8790a5;font-size:10px;line-height:1.6}
-.main{margin-left:246px;width:calc(100% - 246px);padding:27px 34px 50px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.crumb{font-size:11px;color:#969cac}.top h1{margin:4px 0 0;font-size:28px;letter-spacing:-.8px}.topUpload{background:#151a2e;color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:750}.mobileTop{display:none}
-.page{display:none}.page.active{display:block}
-.welcome{min-height:235px;padding:31px 35px;border-radius:27px;background:linear-gradient(120deg,#11172d,#272354 58%,#164e4d);color:#fff;display:flex;justify-content:space-between;align-items:center;overflow:hidden;box-shadow:var(--shadow);position:relative}.welcome:after{content:"";position:absolute;width:310px;height:310px;border-radius:50%;right:-80px;top:-150px;background:#fff08}
-.eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#9186ff}.welcome h2{font-size:29px;line-height:1.15;margin:9px 0 10px;letter-spacing:-1px}.welcome h2 em{font-style:normal;color:#a69cff}.welcome p{color:#cdd2e3;max-width:600px;line-height:1.6;font-size:13px;margin:0}.welcomeArt{position:relative;z-index:1;margin-right:55px;text-align:center}.welcomeArt div{font-size:76px;filter:drop-shadow(0 20px 20px #0004)}.welcomeArt span{font-size:11px;color:#cbd0e1}
-.sectionHead{display:flex;justify-content:space-between;align-items:end;margin:29px 0 14px}.sectionHead h2{font-size:19px;margin:0}.sectionHead p{font-size:12px;color:var(--muted);margin:4px 0 0}.itemCount{font-size:11px;color:var(--muted);background:#fff;border:1px solid var(--line);padding:7px 10px;border-radius:99px}
-.subjects{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.subject{background:#fff;border:1px solid var(--line);border-radius:20px;padding:19px;min-height:172px;cursor:pointer;transition:.2s;box-shadow:0 6px 22px #15182706;position:relative;overflow:hidden}.subject:after{content:"→";position:absolute;right:17px;bottom:15px;color:#a2a7b3;font-size:15px}.subject:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d9d5ff}.subicon{width:48px;height:48px;border-radius:15px;background:#f0efff;display:grid;place-items:center;font-size:22px}.subject:nth-child(2) .subicon{background:#fff5df}.subject:nth-child(3) .subicon{background:#e9faf5}.subject:nth-child(4) .subicon{background:#eaf3ff}.subject:nth-child(5) .subicon{background:#fff0f2}.subject:nth-child(6) .subicon{background:#f4edff}.subject:nth-child(7) .subicon{background:#eafaff}.subject:nth-child(8) .subicon{background:#fff4e9}.subject h3{font-size:15px;margin:14px 0 5px}.subject p{font-size:11px;line-height:1.45;color:var(--muted);margin:0;max-width:190px}.pill{display:inline-block;margin-top:10px;font-size:9px;color:#72798a;background:#f5f6f9;border-radius:99px;padding:5px 8px;font-weight:750}
-
-.modalBack{display:none;position:fixed;inset:0;background:#080d1dcc;z-index:50;align-items:center;justify-content:center;padding:18px}.modalBack.show{display:flex}.modal{width:min(650px,100%);background:#fff;border-radius:25px;box-shadow:0 30px 90px #0007;overflow:hidden;max-height:92vh;overflow-y:auto}.modalHead{padding:21px 23px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modalHead h2{margin:5px 0 0;font-size:20px}.close{width:33px;height:33px;border:0;border-radius:10px;background:#f2f3f6;font-size:20px;color:#686e7c}.modalBody{padding:22px}.drop{border:2px dashed #d6d9e3;border-radius:20px;padding:34px 18px;text-align:center;background:#fafbff;transition:.2s}.drop.drag{border-color:var(--purple);background:#f3f1ff;transform:scale(1.01)}.uploadIcon{width:54px;height:54px;border-radius:17px;background:#ece9ff;color:var(--purple);font-size:28px;display:grid;place-items:center;margin:auto}.drop h3{margin:13px 0 5px;font-size:16px}.drop p{margin:0 0 12px;color:var(--muted);font-size:11px}.fileTypes{font-size:9px;color:#999fad;background:#f0f1f5;padding:6px 9px;border-radius:99px}.fileInfo{display:none;margin-top:13px;background:#f6f7fa;padding:11px 13px;border-radius:12px;font-size:11px}.scan{display:none;margin-top:16px}.scan.show{display:block}.scanTitle{display:flex;justify-content:space-between;font-size:11px;margin-bottom:7px}.scanTitle b{color:var(--purple)}.progress{height:8px;background:#eceef3;border-radius:99px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--green));transition:.3s}.scanlog{margin-top:10px;padding:11px;background:#10162a;color:#bdc6da;border-radius:12px;font:10px/1.65 ui-monospace,monospace;min-height:65px}.result{display:none;margin-top:16px;border:1px solid #e1e4eb;border-radius:16px;padding:15px}.result.show{display:block}.detectedHeader{display:flex;gap:9px;align-items:center;margin-bottom:14px}.detectedHeader>span{width:27px;height:27px;border-radius:9px;background:#e9faf5;color:#0b8c68;display:grid;place-items:center}.detectedHeader b{display:block;font-size:12px}.detectedHeader small{color:var(--muted);font-size:9px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field label{display:block;font-size:9px;font-weight:800;color:#8d93a1;letter-spacing:.6px;margin-bottom:5px}.field input,.field select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:0;font-size:11px}.field.full{margin-top:11px}.duplicateMessage{font-size:10px;margin-top:11px;color:#087e5b}.modalFoot{padding:14px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}.btn{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:11px;font-size:11px;font-weight:750}.btn.primary{border:0;background:var(--purple);color:#fff}.toast{position:fixed;right:20px;bottom:20px;background:#151a2b;color:#fff;padding:12px 15px;border-radius:12px;font-size:11px;box-shadow:0 15px 40px #0004;opacity:0;transform:translateY(80px);transition:.25s;z-index:100}.toast.show{opacity:1;transform:none}
-@media(max-width:1050px){.subjects{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:760px){.sidebar{display:none}.main{margin:0;width:100%;padding:16px}.mobileTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.mobileBrand{display:flex;gap:9px;align-items:center}.mobileBrand .logo{width:34px;height:34px;border-radius:10px;font-size:12px}.iconBtn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.top{margin-bottom:18px}.topUpload{display:none}.top h1{font-size:24px}.welcome{padding:24px;min-height:220px}.welcome h2{font-size:24px}.welcomeArt{display:none}.subjects{grid-template-columns:1fr 1fr;gap:9px}.subject{min-height:165px;padding:14px}.subject h3{font-size:13px}.subject p{font-size:10px}.grid2{grid-template-columns:1fr}}
-@media(max-width:430px){.subjects{grid-template-columns:1fr 1fr}.subject{min-height:157px}.sectionHead{margin-top:22px}.welcome{border-radius:21px}}
-</style>
-
-
-
-
-
-
-
-
-<style>
-/* Clean mobile navigation */
-.nav-overlay{display:none;position:fixed;inset:0;background:rgba(10,14,30,.16);z-index:25}
-@media(max-width:760px){
-  .sidebar{display:none;transform:translateX(-105%);transition:transform .22s ease;box-shadow:18px 0 45px rgba(0,0,0,.18);z-index:30}
-  .sidebar.open{display:block;transform:translateX(0)}
-  .nav-overlay.open{display:block}
+@media (prefers-color-scheme:dark){
+  :root{--ink:#f3f6ff;--text:#c9d3f2;--muted:#97a3cc;--bg:#0e1530;--card:#17214a;--line:#26336b;--sky:#16224d;--shadow:0 10px 30px rgba(0,0,0,.35)}
 }
-.nav-year-wrap{position:relative}
-.nav-year-button{width:100%;border:0;background:transparent;color:#9ca5ba;text-align:left;padding:12px 13px;border-radius:13px;display:flex;gap:12px;align-items:center}
-.nav-year-button span{width:22px;text-align:center;font-size:17px}.nav-year-button b{margin-left:auto;font-size:13px;font-weight:600;color:#8e96aa}.nav-year-button:hover{background:#ffffff10;color:#fff}
-.year-select{display:none;width:calc(100% - 26px);margin:0 13px 6px;padding:9px 10px;border:1px solid #ffffff18;border-radius:10px;background:#151b30;color:#fff;outline:0;font-size:12px}
-.year-select.open{display:block}
-.nav-upload-normal{border:0;background:transparent;color:#9ca5ba;text-align:left;padding:12px 13px;border-radius:13px;display:flex;gap:12px;align-items:center;width:100%}
-.nav-upload-normal:hover{background:#ffffff10;color:#fff}.nav-upload-normal span{width:22px;text-align:center;font-size:19px}
-.subject-browser{position:fixed;inset:0;z-index:1600;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,8,22,.28);opacity:0;pointer-events:none;transition:opacity .2s}
-.subject-browser.open{opacity:1;pointer-events:auto}.subject-browser-sheet{width:min(760px,100%);max-height:88vh;overflow:auto;background:#f7f8fc;border-radius:26px 26px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.20);padding:22px 18px 30px;transform:translateY(30px);transition:transform .25s}.subject-browser.open .subject-browser-sheet{transform:translateY(0)}
-.subject-browser-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}.subject-browser-head h2{margin:2px 0 0;font-size:24px;color:#111827}.subject-browser-kicker{font-size:10px;letter-spacing:.12em;font-weight:800;color:#7b8190}.subject-back,.subject-close{width:42px;height:42px;border:0;border-radius:13px;background:#fff;color:#171a24;font-size:25px}.subject-close{margin-left:auto;font-size:26px}.subject-browser-note{font-size:11px;color:#777f91;background:#fff;border:1px solid #e7e9ef;border-radius:13px;padding:10px 12px;margin-bottom:16px;line-height:1.45}
-.year-section{margin:0 0 18px}.year-heading{display:flex;align-items:center;justify-content:space-between;padding:0 4px 9px}.year-heading span{font-size:18px;font-weight:800;color:#161922}.year-heading small{color:#8b91a0}.year-content{display:grid;gap:9px}.content-row{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #e7e9ef;border-radius:15px;padding:12px 13px}.content-file{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#eef2ff;color:#4f46e5;font-size:10px;font-weight:900}.content-name{flex:1;font-weight:650;color:#252936;font-size:14px}.content-arrow{font-size:23px;color:#9aa0ad}.subject-empty{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#7b8191;padding:25px}.subject-empty-icon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:#eeefff;font-size:25px;margin-bottom:12px}.subject-empty strong{color:#1a1d28;font-size:15px;margin-bottom:5px}.subject-empty span{font-size:11px;max-width:260px;line-height:1.5}
-@media(min-width:800px){.subject-browser-sheet{border-radius:26px;margin-bottom:24px}}
-</style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--body);color:var(--text);background:var(--bg);line-height:1.65;font-size:17px;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:var(--head);color:var(--ink);line-height:1.15}
+h1{font-size:clamp(2.4rem,7vw,4.4rem);font-weight:800}
+h2{font-size:clamp(1.8rem,4.5vw,2.7rem);font-weight:800;margin-bottom:.6rem}
+h3{font-size:1.25rem;font-weight:700}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:76px 0}
+.lead{max-width:60ch;color:var(--muted);font-size:1.08rem}
+.btn{display:inline-block;font:700 1rem var(--body);padding:14px 26px;border-radius:999px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-star{background:var(--star);color:var(--star-ink)}
+.btn-line{border-color:var(--ink);color:var(--ink)}
 
-<style>
-/* Contact Us */
-.contactIntro{display:flex;gap:12px;align-items:center;padding:13px;border-radius:15px;background:#f7f7fb;border:1px solid var(--line);margin-bottom:15px}
-.contactIcon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#e9faf5;color:#078763;font-size:21px}
-.contactIntro b{font-size:13px}.contactIntro p{margin:3px 0 0;color:var(--muted);font-size:10px;line-height:1.45}
-.contactFields textarea{width:100%;min-height:105px;resize:vertical;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:0;font-size:11px;font-family:inherit}
-.contactRequired{margin-top:10px;color:#9a5b00;background:#fff7e8;border-radius:10px;padding:9px;font-size:10px}
-.contactModal{max-width:610px}
-
-/* Themes */
-.themeGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.themeCard{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff;text-align:left;cursor:pointer;transition:.18s}
-.themeCard:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#cfc9ff}
-.themeCard.selected{border:2px solid var(--purple);padding:11px}
-.themeSwatches{height:58px;border-radius:12px;display:flex;overflow:hidden;margin-bottom:9px}
-.themeSwatches span{flex:1}
-.themeName{font-size:12px;font-weight:800;color:var(--ink)}
-.themeDesc{font-size:9px;color:var(--muted);margin-top:3px}
-
-/* Upload scanning */
-.scanAdvanced{margin-top:9px;font-size:9px;color:#9298a6;line-height:1.5}
-.apiStatus{margin-top:8px;padding:9px 10px;border-radius:10px;background:#f5f6f9;color:#777f90;font-size:9px}
-.apiStatus.ready{background:#eafaf5;color:#087e5b}
-
-/* Theme overrides */
-body[data-theme="midnight"]{--bg:#0d1020;--card:#151a2d;--ink:#f4f6ff;--muted:#a9b0c2;--line:#2a3047;--nav:#080b18}
-body[data-theme="midnight"] .subject,body[data-theme="midnight"] .itemCount,body[data-theme="midnight"] .modal,body[data-theme="midnight"] .year-content .content-row,body[data-theme="midnight"] .subject-browser-sheet,body[data-theme="midnight"] .subject-browser-note,body[data-theme="midnight"] .field input,body[data-theme="midnight"] .field select,body[data-theme="midnight"] .contactIntro,body[data-theme="midnight"] .themeCard{background:#151a2d;color:#f4f6ff;border-color:#2a3047}
-body[data-theme="midnight"] .subject p,body[data-theme="midnight"] .sectionHead p{color:#a9b0c2}
-body[data-theme="forest"]{--bg:#f2f8f4;--purple:#168b69;--purple2:#32aa86;--green:#0d7658;--line:#d9e9df}
-body[data-theme="ocean"]{--bg:#f2f7fb;--purple:#2879c7;--purple2:#54a0e8;--green:#159a9b;--line:#dbe8f2}
-body[data-theme="rose"]{--bg:#fff5f7;--purple:#c4577c;--purple2:#e47c9e;--green:#b65b86;--line:#f0dce3}
-body[data-theme="sunset"]{--bg:#fff7ef;--purple:#e36d3f;--purple2:#f39a55;--green:#d58a31;--line:#f0e0d1}
-body[data-theme="lavender"]{--bg:#f7f4ff;--purple:#7657c9;--purple2:#9b80eb;--green:#5f83d7;--line:#e4ddf5}
-body[data-theme="sand"]{--bg:#f8f5ed;--purple:#9a7448;--purple2:#bc9768;--green:#71805c;--line:#e7dfcf}
-body[data-theme="slate"]{--bg:#f1f4f7;--purple:#465a70;--purple2:#667b91;--green:#3e806e;--line:#d9e0e7}
-@media(max-width:600px){.themeGrid{grid-template-columns:1fr 1fr}.contactModal{max-height:90vh}}
-</style>
-
-
-<style>
-.selectFileBtn{
-  margin:12px auto 9px;
-  border:0;
-  border-radius:13px;
-  padding:12px 20px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:7px;
-  background:linear-gradient(135deg,#6d5ce7,#7d6df1);
-  color:#fff;
-  font-weight:800;
-  font-size:12px;
-  box-shadow:0 8px 22px rgba(101,87,220,.22);
-  cursor:pointer;
+/* nav */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.15rem/1.1 var(--head);color:var(--ink)}
+.logo small{display:block;font:600 .72rem var(--body);color:var(--muted)}
+.logo i{font-style:normal;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--star);font-size:1.4rem}
+nav ul{display:flex;gap:6px;list-style:none;padding:0}
+nav a.l{display:block;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem}
+nav a.l:hover,nav a.l.on{background:var(--sky);color:var(--ink)}
+.burger{display:none;background:var(--sky);border:0;width:44px;height:44px;border-radius:12px;font-size:1.4rem;color:var(--ink);cursor:pointer}
+@media(max-width:860px){
+  .burger{display:block}
+  nav ul{position:absolute;left:0;right:0;top:68px;flex-direction:column;background:var(--bg);padding:12px 20px 20px;border-bottom:1px solid var(--line);display:none}
+  nav ul.open{display:flex}
+  nav a.l{padding:14px}
 }
-.selectFileBtn span{font-size:18px;font-weight:400;line-height:1}
-.drop h3{margin-top:8px}
-</style>
 
+/* hero */
+.hero{padding:56px 0 40px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero p{margin:18px 0 28px;font-size:1.15rem;max-width:46ch}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.sky{position:relative;aspect-ratio:1;max-width:420px;margin:auto;width:100%}
+.sky .big{position:absolute;inset:8%;animation:glow 4s ease-in-out infinite alternate}
+.sky span{position:absolute;font-size:1.6rem}
+@keyframes glow{from{transform:rotate(-4deg) scale(.97)}to{transform:rotate(4deg) scale(1.03)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.sky{max-width:280px;order:-1}}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.facts b{display:block;font:800 1.7rem var(--head);color:var(--ink)}
+@media(max-width:700px){.facts{grid-template-columns:1fr 1fr}}
+
+/* classes path */
+#classes{background:var(--sky)}
+.path{display:flex;gap:10px;overflow-x:auto;padding:30px 4px 10px;margin-top:10px;scroll-snap-type:x proximity}
+.group{flex:none;display:flex;flex-direction:column;gap:8px}
+.group>p{font:700 .9rem var(--body);color:var(--muted);padding-left:6px}
+.stars{display:flex;gap:10px}
+.sbtn{scroll-snap-align:center;flex:none;width:96px;padding:12px 6px;background:var(--card);border:2px solid var(--line);border-radius:22px;cursor:pointer;font:700 .88rem var(--body);color:var(--ink);transition:transform .2s,border-color .2s}
+.sbtn span{display:block;font-size:2rem;filter:grayscale(1) opacity(.45);transition:.2s}
+.sbtn:hover{transform:translateY(-4px)}
+.sbtn[aria-selected=true]{border-color:var(--star);background:var(--card);transform:translateY(-8px)}
+.sbtn[aria-selected=true] span{filter:none;transform:scale(1.2) rotate(8deg)}
+.panel{background:var(--card);border-radius:28px;padding:30px;box-shadow:var(--shadow);margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:28px;border-top:8px solid var(--c,var(--star))}
+.panel h3{font-size:1.8rem}
+.age{display:inline-block;background:var(--sky);color:var(--ink);font-weight:700;border-radius:999px;padding:3px 14px;margin:8px 0 12px;font-size:.92rem}
+.panel ul{padding-left:0;list-style:none;display:grid;gap:8px}
+.panel li{padding-left:28px;position:relative}
+.panel li::before{content:"★";position:absolute;left:0;color:var(--c,var(--star))}
+.panel h4{font:700 1rem var(--body);color:var(--ink);margin-bottom:10px}
+@media(max-width:700px){.panel{grid-template-columns:1fr;padding:22px}}
+
+/* generic cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow)}
+.card .ic{font-size:2rem;display:block;margin-bottom:8px}
+.card p{margin-top:6px}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+
+/* day timeline */
+.day{display:grid;gap:0;margin-top:30px;max-width:720px}
+.day div{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:16px 0;border-bottom:2px dashed var(--line)}
+.day b{font-family:var(--head);color:var(--ink);font-size:1.1rem}
+
+/* admissions */
+#admissions{background:var(--sky)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.steps li{list-style:none;counter-increment:s;background:var(--card);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--star);color:var(--star-ink);font:800 1.1rem var(--head);margin-bottom:12px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* news */
+.news{display:grid;gap:14px;margin-top:30px}
+.ev{display:grid;grid-template-columns:76px 1fr;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 20px}
+.date{text-align:center;background:var(--coral);color:#fff;border-radius:16px;padding:8px 0;font:800 1.5rem/1 var(--head)}
+.date small{display:block;font:700 .75rem var(--body)}
+blockquote{background:var(--card);border-radius:24px;padding:26px;border:1px solid var(--line);font-size:1.05rem}
+blockquote footer{margin-top:12px;font-weight:700;color:var(--ink);font-size:.95rem}
+
+/* contact */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;margin-top:30px}
+.info{display:grid;gap:14px;align-content:start}
+.info p{display:flex;gap:12px}
+form{background:var(--card);border-radius:26px;padding:28px;box-shadow:var(--shadow);display:grid;gap:14px}
+label{font-weight:700;color:var(--ink);font-size:.95rem;display:grid;gap:6px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--violet);outline:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ok{display:none;background:#dff7ee;color:#0b5b43;padding:14px;border-radius:14px;font-weight:700}
+@media(max-width:860px){.contact{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+
+footer.site{background:var(--ink);color:#dbe3ff;padding:40px 0 calc(40px + env(safe-area-inset-bottom));text-align:center}
+footer.site b{font:800 1.3rem var(--head);color:var(--star)}
+@media(prefers-color-scheme:dark){footer.site{background:#080d22}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-<div id="pgGate" role="dialog" aria-modal="true" aria-labelledby="pgName">
-  <img id="pgLogo" class="pg-logo" src="icon-512.png" alt="" width="112" height="112">
-  <h1 id="pgName" class="pg-name">Excel</h1>
-  <button type="button" id="pgInstall" class="pg-install">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-    <span id="pgInstallLabel">Install</span>
-  </button>
-  <p id="pgMsg" class="pg-msg" role="status" aria-live="polite" hidden></p>
-  <button type="button" id="pgContinue" class="pg-continue">Continue in browser</button>
-</div>
-<script>
-(function () {
-  "use strict";
-  var root = document.documentElement;
-  var deferred = null;      // the stored beforeinstallprompt event
-  var waiter = null;        // resolves the "wait for the event" delay
-  var busy = false, installedNow = false;
-  var ua = navigator.userAgent || "";
-  var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  function $(id) { return document.getElementById(id); }
 
-  function standalone() {
-    try {
-      var m = window.matchMedia;
-      return !!(m && (m("(display-mode: standalone)").matches || m("(display-mode: fullscreen)").matches || m("(display-mode: minimal-ui)").matches)) || navigator.standalone === true;
-    } catch (e) { return false; }
-  }
-  function gateOn() { return root.classList.contains("pg-on"); }
-
-  // Messages: inline in the gate while it is showing, otherwise a toast (floating button).
-  function pwaToast(msg) {
-    var t = $("pwaToast");
-    if (!t) {
-      t = document.createElement("div");
-      t.id = "pwaToast";
-      t.style.cssText = "position:fixed;left:50%;bottom:84px;transform:translateX(-50%);max-width:88vw;background:#161A26;color:#fff;padding:12px 16px;border-radius:12px;font:600 13.5px/1.4 system-ui,sans-serif;z-index:1000;box-shadow:0 8px 24px rgba(0,0,0,.3);text-align:center;";
-      document.body.appendChild(t);
-    }
-    t.textContent = msg;
-    t.style.display = "block";
-    clearTimeout(t._h);
-    t._h = setTimeout(function () { t.style.display = "none"; }, 8000);
-  }
-  function say(msg) {
-    if (gateOn()) { var m = $("pgMsg"); m.textContent = msg; m.hidden = false; }
-    else pwaToast(msg);
-  }
-
-  // Floating install button: visible only outside the gate, when an install is possible.
-  function syncFloat() {
-    var b = $("pwaInstallBtn");
-    if (!b) return;
-    var can = !!deferred || isIOS;
-    b.style.display = (can && !installedNow && !standalone() && !gateOn()) ? "flex" : "none";
-  }
-  function setBusy(on) {
-    var b = $("pgInstall"), l = $("pgInstallLabel");
-    if (b) b.disabled = on;
-    if (l) l.textContent = on ? "Getting ready\u2026" : "Install";
-  }
-
-  function runPrompt() {
-    var p = deferred;
-    deferred = null;                       // a prompt can only be used once
-    var done;
-    try {
-      p.prompt();
-      done = Promise.resolve(p.userChoice).then(function (c) {
-        if (c && c.outcome === "accepted") say("Installing\u2026 the app will appear on your home screen or app list in a few seconds.");
-        else say("Install cancelled. To try again, open the browser menu and tap \u201cInstall app\u201d.");
-      });
-    } catch (err) {
-      done = Promise.reject(err);
-    }
-    return done.catch(function () {
-      say("Couldn\u2019t start the install. Open the browser menu and tap \u201cInstall app\u201d or \u201cAdd to Home screen\u201d.");
-    }).then(syncFloat);
-  }
-
-  function waitForPrompt(ms) {
-    return new Promise(function (resolve) {
-      var t = setTimeout(function () { waiter = null; resolve(); }, ms);
-      waiter = function () { clearTimeout(t); waiter = null; resolve(); };
-    });
-  }
-
-  function install() {
-    if (standalone()) return;
-    if (deferred) { runPrompt(); return; }
-    if (isIOS) { say("To install: tap the Share icon, then \u201cAdd to Home Screen\u201d."); return; }
-    if (busy) return;
-    busy = true; setBusy(true);
-    // The browser may not have fired beforeinstallprompt yet: wait up to 3.5 s before falling back.
-    waitForPrompt(3500).then(function () {
-      busy = false; setBusy(false);
-      if (deferred) runPrompt();
-      else say("Open the browser menu (\u22ee) and tap \u201cInstall app\u201d or \u201cAdd to Home screen\u201d.");
-    });
-  }
-
-  window.addEventListener("beforeinstallprompt", function (e) {
-    e.preventDefault();
-    deferred = e;
-    if (waiter) waiter();
-    syncFloat();
-  });
-  window.addEventListener("appinstalled", function () {
-    installedNow = true;
-    deferred = null;
-    var b = $("pgInstall"); if (b) b.style.display = "none";
-    syncFloat();
-    say("Installed! Open Excel Examination Services from your home screen or app list.");
-  });
-
-  $("pgInstall").addEventListener("click", install);
-  $("pgContinue").addEventListener("click", function () {
-    try { sessionStorage.setItem("pgContinue", "1"); } catch (e) {}
-    root.classList.remove("pg-on");
-    var m = $("pgMsg"); if (m) m.hidden = true;
-    syncFloat();
-  });
-  // The floating button lives further down the page; a delegated listener needs no ordering.
-  document.addEventListener("click", function (e) {
-    var t = e.target;
-    if (t && t.closest && t.closest("#pwaInstallBtn")) install();
-  });
-  document.addEventListener("DOMContentLoaded", syncFloat);
-
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js", { scope: "./", updateViaCache: "none" }).catch(function () {});
-    });
-  }
-})();
-</script>
-<button id="pwaInstallBtn" title="Install App" style="display:none;position:fixed;right:18px;bottom:18px;z-index:999;width:52px;height:52px;border-radius:50%;background:#0d1f4e;color:#fff;border:none;box-shadow:0 6px 18px rgba(13,31,78,.35);align-items:center;justify-content:center;cursor:pointer;">
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-</button>
-<div class="app">
-  <aside class="sidebar">
-    <div class="brand">
-      <div class="logo"><img src="icon-192.png" alt="Excel Examination Services" width="41" height="41"></div>
-      <div><b>Excel</b><small>Examination Services</small></div>
-    </div>
-
-    <nav class="nav">
-      <button class="active" data-page="dashboard"><span>⌂</span>Home</button>
-      <div class="nav-year-wrap">
-        <button type="button" class="nav-year-button" id="yearsNavButton" onclick="toggleYearMenu()"><span>▦</span>Years <b>⌄</b></button>
-        <select id="yearSelect" class="year-select" onchange="selectYear(this.value)"></select>
-      </div>
-      <button type="button" id="imagesNavButton" onclick="showImages()"><span>▧</span>Images</button>
-      <button type="button" class="nav-upload-normal" onclick="toggleSide(false);openUpload()"><span>＋</span>Upload Content</button>
-      <button type="button" class="nav-upload-normal" onclick="toggleSide(false);openContact()"><span>☏</span>Contact Us</button>
-      <button type="button" class="nav-upload-normal" onclick="toggleSide(false);openTheme()"><span>◐</span>Theme</button>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#home" aria-label="Little Star home"><i>⭐</i><span>Little Star<small>Nursery and Primary School</small></span></a>
+    <nav aria-label="Main">
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+      <ul id="menu">
+        <li><a class="l" href="#about">About</a></li>
+        <li><a class="l" href="#classes">Classes</a></li>
+        <li><a class="l" href="#life">School life</a></li>
+        <li><a class="l" href="#admissions">Admissions</a></li>
+        <li><a class="l" href="#news">News</a></li>
+        <li><a class="l" href="#contact">Contact</a></li>
+        <li><a class="btn btn-star" href="#admissions" style="padding:9px 20px">Apply now</a></li>
+      </ul>
     </nav>
+  </div>
+</header>
 
-
-    <div class="sidefoot">Primary learning content<br><b>Organized by subject & year</b></div>
-  </aside>
-
-  <main class="main">
-    <div class="mobileTop">
-      <div class="mobileBrand"><div class="logo"><img src="icon-192.png" alt="Excel Examination Services" width="34" height="34"></div><b>Excel</b></div>
-      <button class="iconBtn" onclick="toggleSide()">☰</button>
-    </div>
-
-    <header class="top">
-      <div>
-        <div class="crumb">Excel / <span id="crumb">Home</span></div>
-        <h1 id="title">Primary Subjects</h1>
+<main id="home">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Every child is a little star.</h1>
+      <p>From Baby Class to Primary 5, Little Star Nursery and Primary School is where children feel safe, laugh often, and learn to shine in their own way.</p>
+      <div class="cta">
+        <a class="btn btn-star" href="#admissions">Apply for admission</a>
+        <a class="btn btn-line" href="#classes">Explore our classes</a>
       </div>
-      
-    </header>
+    </div>
+    <div class="sky" aria-hidden="true">
+      <svg class="big" viewBox="0 0 100 100"><path d="M50 4l13 28 30 4-22 21 6 30-27-15-27 15 6-30L7 36l30-4z" fill="#ffc233" stroke="#ffb000" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="48" r="3.5" fill="#4a3600"/><circle cx="60" cy="48" r="3.5" fill="#4a3600"/><path d="M41 58q9 9 18 0" stroke="#4a3600" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+      <span style="top:2%;left:12%">✨</span><span style="top:18%;right:2%">🎨</span><span style="bottom:8%;left:2%">📚</span><span style="bottom:2%;right:14%">🌈</span>
+    </div>
+  </div>
+  <div class="wrap facts">
+    <div><b>8 classes</b>Baby Class to Primary 5</div>
+    <div><b>Small groups</b>Every child is known by name</div>
+    <div><b>Safe campus</b>Caring, trained staff</div>
+    <div><b>Open to visit</b>Book a tour any week</div>
+  </div>
+</section>
 
-    <section class="page active" id="dashboard">
-      <div class="welcome">
-        <div>
-          <span class="eyebrow">PRIMARY LEARNING CONTENT</span>
-          <h2>Everything students need,<br><em>organized beautifully.</em></h2>
-          <p>Browse learning materials by subject. Upload once and let Excel Examination Services organize content by subject and academic year.</p>
+<section id="about">
+  <div class="wrap">
+    <h2>A warm start to a bright future</h2>
+    <p class="lead">We believe young children learn best when they feel loved, curious and confident. Our teachers blend play, structure and kindness so every child grows in mind and heart.</p>
+    <div class="grid3">
+      <div class="card"><span class="ic">💛</span><h3>Care first</h3><p>Gentle routines and attentive teachers help even our youngest pupils settle happily.</p></div>
+      <div class="card"><span class="ic">🧠</span><h3>Strong foundations</h3><p>Reading, writing, numbers and thinking skills are built step by step, class by class.</p></div>
+      <div class="card"><span class="ic">🌍</span><h3>Character and values</h3><p>Respect, honesty, teamwork and service are part of every school day.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="classes">
+  <div class="wrap">
+    <h2>Our classes</h2>
+    <p class="lead">Choose a class to see who it is for and what children do there.</p>
+    <div class="path" role="tablist" aria-label="Classes" id="path"></div>
+    <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="life">
+  <div class="wrap">
+    <h2>A day at Little Star</h2>
+    <p class="lead">A balanced day keeps children active, focused and happy. Times are a guide and vary by class.</p>
+    <div class="day" id="day"></div>
+    <div class="grid3">
+      <div class="card"><span class="ic">🎶</span><h3>Music and dance</h3><p>Songs, rhythm and movement every week.</p></div>
+      <div class="card"><span class="ic">⚽</span><h3>Sports and play</h3><p>Outdoor games that build health and friendship.</p></div>
+      <div class="card"><span class="ic">🔬</span><h3>Discovery</h3><p>Simple experiments, nature walks and story corners.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="admissions">
+  <div class="wrap">
+    <h2>How to join us</h2>
+    <p class="lead">Admission is simple. We will guide you at every step.</p>
+    <ol class="steps" style="padding:0">
+      <li><h3>Enquire</h3><p>Send us a message or call the school office.</p></li>
+      <li><h3>Visit</h3><p>Tour the classrooms and meet our teachers.</p></li>
+      <li><h3>Apply</h3><p>Complete the form and submit the required documents.</p></li>
+      <li><h3>Welcome</h3><p>Receive your offer and settle your child in.</p></li>
+    </ol>
+    <p style="margin-top:28px"><a class="btn btn-star" href="#contact">Start an enquiry</a></p>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <h2>News and events</h2>
+    <div class="news" id="news"></div>
+    <div class="grid3">
+      <blockquote>“My daughter runs to class every morning. The teachers truly know her.”<footer>Parent testimonial (sample)</footer></blockquote>
+      <blockquote>“Her reading improved so fast. We are grateful for the patience and care.”<footer>Parent testimonial (sample)</footer></blockquote>
+      <blockquote>“A school that feels like family, with high standards too.”<footer>Parent testimonial (sample)</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background:var(--sky)">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p class="lead">Ask about admission, fees or a school visit. We reply as soon as we can.</p>
+    <div class="contact">
+      <div class="info">
+        <p>📍 <span>School address goes here</span></p>
+        <p>📞 <span>+000 000 000 000</span></p>
+        <p>✉️ <span>info@yourschool.example</span></p>
+        <p>🕗 <span>Monday to Friday, 7:30 am to 4:00 pm</span></p>
+      </div>
+      <form id="form">
+        <div class="two">
+          <label>Parent’s name<input name="parent" required autocomplete="name"></label>
+          <label>Phone number<input name="phone" type="tel" required autocomplete="tel"></label>
         </div>
-        <div class="welcomeArt"><div>📚</div><span>8 subjects</span></div>
-      </div>
-
-      <div class="sectionHead">
-        <div><h2>Subjects</h2><p>Select a subject to explore its content.</p></div>
-        <span class="itemCount" id="totalLabel">0 items</span>
-      </div>
-
-      <div class="subjects" id="dashSubjects"></div>
-    </section>
-
-
-  </main>
-</div>
-
-<div class="modalBack" id="uploadModal">
-  <div class="modal">
-    <div class="modalHead">
-      <div><span class="eyebrow">CONTENT IMPORT</span><h2>Upload learning content</h2></div>
-      <button class="close" onclick="closeUpload()">×</button>
-    </div>
-
-    <div class="modalBody">
-      <div class="drop" id="drop">
-        <div class="uploadIcon">↑</div>
-        <h3>Select a file to scan</h3>
-        <p>Choose a PDF or image directly from your phone files.</p>
-        <button type="button" class="selectFileBtn" onclick="document.getElementById('modalFile').click()">
-          <span>＋</span> Select File
-        </button>
-        <span class="fileTypes">PDF · JPG · JPEG · PNG · WEBP</span>
-        <input id="modalFile" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/*" hidden onchange="handleFile(this.files[0])">
-      </div>
-
-      <div class="fileInfo" id="fileInfo"></div>
-
-      <div class="scan" id="scan">
-        <div class="scanTitle"><span>Scanning content</span><b id="scanPercent">0%</b></div>
-        <div class="progress"><div class="bar" id="bar"></div></div>
-        <div class="scanlog" id="scanlog"></div>
-        <div class="scanAdvanced">The scanner checks the file fingerprint, extracts readable PDF text, runs image OCR when available, detects subject/year, compares duplicates, and stores the original file locally. A configured API can take over the scan automatically.</div>
-        <div class="apiStatus" id="apiStatus"></div>
-      </div>
-
-      <div class="result" id="result">
-        <div class="detectedHeader"><span>✓</span><div><b>Content detected</b><small id="detHeaderSub">Review before storing</small></div></div>
-        <div class="grid3">
-          <div class="field"><label>SUBJECT</label><select id="detSubject"></select></div>
-          <div class="field"><label>CLASS LEVEL (DETECTED)</label><select id="detClassLevel" disabled></select></div>
-          <div class="field"><label id="detYearLabel">ACADEMIC YEAR</label><input id="detYear" placeholder="e.g. 2026"></div>
+        <div class="two">
+          <label>Email<input name="email" type="email" autocomplete="email"></label>
+          <label>Class of interest
+            <select name="class" id="classSelect"></select>
+          </label>
         </div>
-        <div class="field full"><label>CONTENT</label><input id="detSummary"></div>
-        <div id="duplicateMessage" class="duplicateMessage"></div>
-      </div>
-
-      <div class="result blocked" id="blockedResult">
-        <div class="detectedHeader"><span>✕</span><div><b>Not accepted</b><small>Excel Examination Services is primary-level only</small></div></div>
-        <div class="blockedText" id="blockedText"></div>
-      </div>
-    </div>
-
-    <div class="modalFoot">
-      <button class="btn" onclick="closeUpload()">Cancel</button>
-      <button class="btn primary" id="saveBtn" disabled onclick="saveDetected()">Store Content</button>
+        <label>Message<textarea name="message" rows="4" placeholder="Tell us about your child"></textarea></label>
+        <button class="btn btn-star" type="submit">Send enquiry</button>
+        <p class="ok" id="ok" role="status">Thank you! Your enquiry was sent. We will contact you soon.</p>
+      </form>
     </div>
   </div>
-</div>
+</section>
+</main>
 
-
-<!-- Contact Us -->
-<div class="modalBack" id="contactModal">
-  <div class="modal contactModal">
-    <div class="modalHead">
-      <div><span class="eyebrow">HELP & SUPPORT</span><h2>Contact Us</h2></div>
-      <button class="close" onclick="closeContact()">×</button>
-    </div>
-    <div class="modalBody">
-      <div class="contactIntro">
-        <div class="contactIcon">☏</div>
-        <div><b>Message Excel Examination Services Support</b><p>Fill in your name, school ID and message. It goes straight to the Excel Examination Services team — no WhatsApp needed.</p></div>
-      </div>
-      <div class="contactFields">
-        <div class="field full"><label>YOUR NAME *</label><input id="contactName" required placeholder="Enter your name"></div>
-        <div class="field full"><label>SCHOOL ID *</label><input id="contactSchoolId" required placeholder="School ID"></div>
-        <div class="field full"><label>MESSAGE *</label><textarea id="contactMessage" required placeholder="Describe what you need help with"></textarea></div>
-        <div class="contactRequired">All fields are required.</div>
-      </div>
-    </div>
-    <div class="modalFoot">
-      <button class="btn" onclick="closeContact()">Cancel</button>
-      <button class="btn primary" id="contactSendBtn" onclick="sendMessage()">Send Now</button>
-    </div>
+<footer class="site">
+  <div class="wrap">
+    <b>⭐ Little Star Nursery and Primary School</b>
+    <p style="margin-top:6px">Nurturing every child to shine.</p>
+    <p style="margin-top:14px;font-size:.9rem;opacity:.8">© <span id="yr"></span> Little Star Nursery and Primary School. All rights reserved.</p>
   </div>
-</div>
+</footer>
 
-<!-- Theme picker -->
-<div class="modalBack" id="themeModal">
-  <div class="modal themeModal">
-    <div class="modalHead">
-      <div><span class="eyebrow">APPEARANCE</span><h2>Choose a theme</h2></div>
-      <button class="close" onclick="closeTheme()">×</button>
-    </div>
-    <div class="modalBody">
-      <div class="themeGrid" id="themeGrid"></div>
-    </div>
-  </div>
-</div>
-
-<!-- Full-screen viewer: no download link/href anywhere, bytes only ever live in JS memory -->
-<div class="viewerBack" id="viewerModal" oncontextmenu="return false">
-  <div class="viewerTop">
-    <div class="viewerTitle">
-      <b id="viewerName">Loading…</b>
-      <small id="viewerMeta"></small>
-    </div>
-    <div class="viewerPageInd" id="viewerPageInd"></div>
-    <button class="viewerClose" onclick="closeViewer()">×</button>
-  </div>
-  <div class="viewerBody" id="viewerBody">
-    <div class="viewerLoading" id="viewerLoading">Preparing secure preview…</div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<style>
-.viewerBack{display:none;position:fixed;inset:0;background:#05060d;z-index:1700;flex-direction:column;user-select:none;-webkit-touch-callout:none}
-.viewerBack.show{display:flex}
-.viewerTop{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:12px 16px;background:#0c0e1a;border-bottom:1px solid #1c1f2e;color:#fff}
-.viewerTitle{flex:1;min-width:0}
-.viewerTitle b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.viewerTitle small{color:#9aa0b4;font-size:10px}
-.viewerPageInd{font-size:11px;color:#9aa0b4;background:#171a2b;padding:6px 10px;border-radius:99px;white-space:nowrap}
-.viewerClose{width:36px;height:36px;border:0;border-radius:10px;background:#171a2b;color:#fff;font-size:20px;flex:0 0 auto}
-.viewerBody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 0 60px;touch-action:pan-y pinch-zoom}
-.viewerLoading{color:#9aa0b4;font-size:13px;margin-top:60px}
-.viewerPageWrap{max-width:100%}
-.viewerPageWrap canvas{display:block;max-width:92vw;box-shadow:0 10px 40px #0007;background:#fff;touch-action:none}
-.viewerImgWrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
-.viewerImgWrap img{max-width:none;max-height:none;pointer-events:none;user-select:none;-webkit-user-drag:none}
-</style>
-
-<style>
-:root{
- --bg:#f7f8fc;--card:#fff;--ink:#151827;--muted:#7b8191;--line:#e8eaf0;
- --nav:#0d1224;--purple:#6c5ce7;--purple2:#8b7cf5;--green:#1bb88a;
- --shadow:0 18px 50px rgba(20,25,45,.07);--radius:22px;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,select{font:inherit}button{cursor:pointer}
-.app{min-height:100vh;display:flex}
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:246px;background:var(--nav);color:#fff;padding:22px 15px;z-index:30}
-.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 32px}.brand b{font-size:17px}.brand small{display:block;color:#8e96aa;font-size:11px;margin-top:2px}
-.logo{width:41px;height:41px;border-radius:13px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;box-shadow:0 9px 25px #0002}.logo img{width:100%;height:100%;object-fit:contain;padding:3px;box-sizing:border-box}
-.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#9ca5ba;text-align:left;padding:12px 13px;border-radius:13px;display:flex;gap:12px;align-items:center}.nav button span{width:22px;text-align:center;font-size:17px}.nav button.active,.nav button:hover{background:#fff10;color:#fff}
-.sideUpload{width:100%;margin-top:22px;padding:13px;border-radius:13px;border:1px solid #ffffff18;background:linear-gradient(135deg,#7567f2,#6657dc);color:#fff;font-weight:750;box-shadow:0 10px 25px #5f51d530}
-.sidefoot{position:absolute;left:15px;right:15px;bottom:18px;padding:13px;border-radius:15px;background:#ffffff09;border:1px solid #ffffff0e;color:#8790a5;font-size:10px;line-height:1.6}
-.main{margin-left:246px;width:calc(100% - 246px);padding:27px 34px 50px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.crumb{font-size:11px;color:#969cac}.top h1{margin:4px 0 0;font-size:28px;letter-spacing:-.8px}.topUpload{background:#151a2e;color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:750}.mobileTop{display:none}
-.page{display:none}.page.active{display:block}
-.welcome{min-height:235px;padding:31px 35px;border-radius:27px;background:linear-gradient(120deg,#11172d,#272354 58%,#164e4d);color:#fff;display:flex;justify-content:space-between;align-items:center;overflow:hidden;box-shadow:var(--shadow);position:relative}.welcome:after{content:"";position:absolute;width:310px;height:310px;border-radius:50%;right:-80px;top:-150px;background:#fff08}
-.eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#9186ff}.welcome h2{font-size:29px;line-height:1.15;margin:9px 0 10px;letter-spacing:-1px}.welcome h2 em{font-style:normal;color:#a69cff}.welcome p{color:#cdd2e3;max-width:600px;line-height:1.6;font-size:13px;margin:0}.welcomeArt{position:relative;z-index:1;margin-right:55px;text-align:center}.welcomeArt div{font-size:76px;filter:drop-shadow(0 20px 20px #0004)}.welcomeArt span{font-size:11px;color:#cbd0e1}
-.sectionHead{display:flex;justify-content:space-between;align-items:end;margin:29px 0 14px}.sectionHead h2{font-size:19px;margin:0}.sectionHead p{font-size:12px;color:var(--muted);margin:4px 0 0}.itemCount{font-size:11px;color:var(--muted);background:#fff;border:1px solid var(--line);padding:7px 10px;border-radius:99px}
-.subjects{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.subject{background:#fff;border:1px solid var(--line);border-radius:20px;padding:19px;min-height:172px;cursor:pointer;transition:.2s;box-shadow:0 6px 22px #15182706;position:relative;overflow:hidden}.subject:after{content:"→";position:absolute;right:17px;bottom:15px;color:#a2a7b3;font-size:15px}.subject:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d9d5ff}.subicon{width:48px;height:48px;border-radius:15px;background:#f0efff;display:grid;place-items:center;font-size:22px}.subject:nth-child(2) .subicon{background:#fff5df}.subject:nth-child(3) .subicon{background:#e9faf5}.subject:nth-child(4) .subicon{background:#eaf3ff}.subject:nth-child(5) .subicon{background:#fff0f2}.subject:nth-child(6) .subicon{background:#f4edff}.subject:nth-child(7) .subicon{background:#eafaff}.subject:nth-child(8) .subicon{background:#fff4e9}.subject h3{font-size:15px;margin:14px 0 5px}.subject p{font-size:11px;line-height:1.45;color:var(--muted);margin:0;max-width:190px}.pill{display:inline-block;margin-top:10px;font-size:9px;color:#72798a;background:#f5f6f9;border-radius:99px;padding:5px 8px;font-weight:750}
-
-.modalBack{display:none;position:fixed;inset:0;background:#080d1dcc;z-index:50;align-items:center;justify-content:center;padding:18px}.modalBack.show{display:flex}.modal{width:min(650px,100%);background:#fff;border-radius:25px;box-shadow:0 30px 90px #0007;overflow:hidden;max-height:92vh;overflow-y:auto}.modalHead{padding:21px 23px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modalHead h2{margin:5px 0 0;font-size:20px}.close{width:33px;height:33px;border:0;border-radius:10px;background:#f2f3f6;font-size:20px;color:#686e7c}.modalBody{padding:22px}.drop{border:2px dashed #d6d9e3;border-radius:20px;padding:34px 18px;text-align:center;background:#fafbff;transition:.2s}.drop.drag{border-color:var(--purple);background:#f3f1ff;transform:scale(1.01)}.uploadIcon{width:54px;height:54px;border-radius:17px;background:#ece9ff;color:var(--purple);font-size:28px;display:grid;place-items:center;margin:auto}.drop h3{margin:13px 0 5px;font-size:16px}.drop p{margin:0 0 12px;color:var(--muted);font-size:11px}.fileTypes{font-size:9px;color:#999fad;background:#f0f1f5;padding:6px 9px;border-radius:99px}.fileInfo{display:none;margin-top:13px;background:#f6f7fa;padding:11px 13px;border-radius:12px;font-size:11px}.scan{display:none;margin-top:16px}.scan.show{display:block}.scanTitle{display:flex;justify-content:space-between;font-size:11px;margin-bottom:7px}.scanTitle b{color:var(--purple)}.progress{height:8px;background:#eceef3;border-radius:99px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--green));transition:.3s}.scanlog{margin-top:10px;padding:11px;background:#10162a;color:#bdc6da;border-radius:12px;font:10px/1.65 ui-monospace,monospace;min-height:65px}.result{display:none;margin-top:16px;border:1px solid #e1e4eb;border-radius:16px;padding:15px}.result.show{display:block}.detectedHeader{display:flex;gap:9px;align-items:center;margin-bottom:14px}.detectedHeader>span{width:27px;height:27px;border-radius:9px;background:#e9faf5;color:#0b8c68;display:grid;place-items:center}.detectedHeader b{display:block;font-size:12px}.detectedHeader small{color:var(--muted);font-size:9px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field label{display:block;font-size:9px;font-weight:800;color:#8d93a1;letter-spacing:.6px;margin-bottom:5px}.field input,.field select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:0;font-size:11px}.field.full{margin-top:11px}.duplicateMessage{font-size:10px;margin-top:11px;color:#087e5b}.modalFoot{padding:14px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}.btn{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:11px;font-size:11px;font-weight:750}.btn.primary{border:0;background:var(--purple);color:#fff}.toast{position:fixed;right:20px;bottom:20px;background:#151a2b;color:#fff;padding:12px 15px;border-radius:12px;font-size:11px;box-shadow:0 15px 40px #0004;opacity:0;transform:translateY(80px);transition:.25s;z-index:100}.toast.show{opacity:1;transform:none}
-@media(max-width:1050px){.subjects{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:760px){.sidebar{display:none}.main{margin:0;width:100%;padding:16px}.mobileTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.mobileBrand{display:flex;gap:9px;align-items:center}.mobileBrand .logo{width:34px;height:34px;border-radius:10px;font-size:12px}.iconBtn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.top{margin-bottom:18px}.topUpload{display:none}.top h1{font-size:24px}.welcome{padding:24px;min-height:220px}.welcome h2{font-size:24px}.welcomeArt{display:none}.subjects{grid-template-columns:1fr 1fr;gap:9px}.subject{min-height:165px;padding:14px}.subject h3{font-size:13px}.subject p{font-size:10px}.grid2{grid-template-columns:1fr}}
-@media(max-width:430px){.subjects{grid-template-columns:1fr 1fr}.subject{min-height:157px}.sectionHead{margin-top:22px}.welcome{border-radius:21px}}
-</style>
-
-<style>
-/* Level gate: blocked (secondary-level) content + class-level surfacing */
-.result.blocked{border-color:#f3c9c3;background:#fff7f6}
-.result.blocked .detectedHeader>span{background:#fdeceb;color:#c0392b}
-.blockedText{font-size:11px;color:#8a2f22;line-height:1.65}
-.blockedText b{display:block;color:#6d1f14;margin-bottom:4px;font-size:12px}
-.classBadge{display:inline-block;font-size:9px;font-weight:800;color:#4338ca;background:#eef0ff;border-radius:99px;padding:3px 8px;margin-left:8px;white-space:nowrap;vertical-align:middle}
-.classBadge.unknown{color:#9a5b00;background:#fff3d9}
-.content-name b{display:block}
-.content-name small{display:block;color:#9aa0af;font-weight:600;font-size:10px;margin-top:2px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
-.field select:disabled{background:#f5f6f9;color:#5b6272}
-@media(max-width:520px){.grid3{grid-template-columns:1fr 1fr}}
-</style>
 <script>
-const SUBJECTS=[
- {name:"English",icon:"🔤",desc:"Language, grammar & communication",keys:["english","grammar","vocabulary","comprehension","noun","verb","pronoun"]},
- {name:"Mathematics",icon:"➗",desc:"Numbers, operations & problem solving",keys:["mathematics","math","addition","subtraction","multiplication","division","fraction","geometry","number"]},
- {name:"Science",icon:"🔬",desc:"Living things, matter & environment",keys:["science","living things","plants","animals","matter","energy","health","environment"]},
- {name:"Social Study",icon:"🌍",desc:"People, community, history & geography",keys:["social studies","social study","community","geography","history","citizenship","map","culture"]},
- {name:"CRE",icon:"✝️",desc:"Christian Religious Education",keys:["cre","cri","christian","religious","religion","bible","jesus","god","prayer","church"]},
- {name:"Literacy 1",icon:"🗣️",desc:"Foundational language literacy",keys:["literacy 1","literacy one","phonics","sounds","letters","speaking","listening"]},
- {name:"Literacy 2",icon:"📝",desc:"Reading, language & comprehension",keys:["literacy 2","literacy two","sentence","spelling","comprehension","language"]},
- {name:"Reading & Writing",icon:"📚",desc:"Reading fluency & written expression",keys:["reading","writing","story","paragraph","composition","fluency","read","write"]}
+/* ===== DATA: replace these arrays with database results later (fetch from your API) ===== */
+const CLASSES=[
+ {group:"Nursery",name:"Baby Class",icon:"🍼",age:"About 2 to 3 years",color:"#ff6b5b",
+  about:"A gentle, loving first step into school life with lots of play, songs and cuddles.",
+  learn:["Songs, rhymes and storytime","Sensory play and colours","Early talking and listening","Toilet and self-care routines","Rest time and healthy snacks"]},
+ {group:"Nursery",name:"Middle Class",icon:"🧸",age:"About 3 to 4 years",color:"#ffc233",
+  about:"Children grow in confidence as they explore letters, numbers and shapes through play.",
+  learn:["Letter sounds and first words","Counting and shapes","Drawing, colouring and clay","Sharing and taking turns","Action songs and simple games"]},
+ {group:"Nursery",name:"Top Class",icon:"🎒",age:"About 4 to 5 years",color:"#2fb592",
+  about:"A ready-for-school year that builds pencil skills, early reading and independence.",
+  learn:["Writing letters and own name","Reading simple words","Numbers up to 20","Show and tell, drama and music","Preparing for Primary 1"]},
+ {group:"Primary",name:"Primary 1",icon:"📖",age:"About 5 to 6 years",color:"#7a5cf0",
+  about:"Formal learning begins with joyful reading, writing and number work.",
+  learn:["Phonics and early reading","Numbers, adding and subtracting","Handwriting practice","Our world and nature","Art, music and games"]},
+ {group:"Primary",name:"Primary 2",icon:"✏️",age:"About 6 to 7 years",color:"#ff6b5b",
+  about:"Pupils grow fluent in reading and begin writing short sentences and stories.",
+  learn:["Fluent reading and spelling","Place value and number facts","Sentence and story writing","Simple science and health","Moral and social studies"]},
+ {group:"Primary",name:"Primary 3",icon:"🔢",age:"About 7 to 8 years",color:"#ffc233",
+  about:"Stronger maths, richer writing and early independent learning.",
+  learn:["Multiplication and division","Comprehension and grammar","Science and social studies","Computing basics","Creative arts and sports"]},
+ {group:"Primary",name:"Primary 4",icon:"🔭",age:"About 8 to 9 years",color:"#2fb592",
+  about:"Pupils ask bigger questions, solve problems and work well in teams.",
+  learn:["Fractions and measurement","Essay and letter writing","Science investigations","Local and world geography","Leadership roles and clubs"]},
+ {group:"Primary",name:"Primary 5",icon:"🏆",age:"About 9 to 10 years",color:"#7a5cf0",
+  about:"Our senior primary class: confident learners who lead by example and prepare for what comes next.",
+  learn:["Advanced maths and problem solving","Reading, debate and presentation","Science and technology projects","Study skills and exam practice","Prefect duties and school service"]}
 ];
+const DAY=[["7:30","Welcome, greetings and morning circle"],["8:30","Core lessons: language and numbers"],["10:30","Snack and outdoor play"],["11:15","Creative learning, science and projects"],["12:30","Lunch and rest or quiet reading"],["1:30","Music, sports or clubs"],["3:30","Tidy up, prayers and home time"]];
+const NEWS=[{d:"15",m:"Dec",t:"Christmas party and carol night",s:"Families are welcome to join the fun."},{d:"20",m:"Dec",t:"End of term and report cards",s:"Pickup times will be shared by class."},{d:"12",m:"Jan",t:"New term begins",s:"Admissions are open for all classes."},{d:"18",m:"Jul",t:"Graduation day",s:"We celebrate our Top Class and Primary 5 graduates with their families."}];
 
-/* Primary track only — Nursery through Primary Seven (PLE). Mirrors the
-   level gate in the scan-material / save-material Edge Functions, which
-   reject anything detected as Senior One–Six (UCE/UACE, secondary level). */
-const PRIMARY_LEVELS=["Nursery","Baby Class","Middle Class","Top Class","Primary One","Primary Two","Primary Three","Primary Four","Primary Five","Primary Six","Primary Seven"];
-
-/* Supabase backend. Only the publishable key ever ships to the browser —
-   scanning, duplicate checks and the actual file writes happen inside
-   Edge Functions using the service-role key, which stays server-side. */
-const SB_URL="https://vylcldfjzmqusdszhode.supabase.co";
-const SB_ANON_KEY="sb_publishable_ZuxOERYp4Big_BmpvJXOeA_4ylsZgJQ";
-const SB_FUNCTIONS_URL=SB_URL+"/functions/v1";
-
-/* ============================================================
-   Visitor analytics — reports to the "mother app" admin dashboard
-   (visits, time on platform, subjects browsed, PDF vs image opens).
-   No personal data collected: visitorId is a random id kept in
-   localStorage, purely to group a person's activity together.
-   ============================================================ */
-const PV_VISITOR_ID=(function(){
-  let id=localStorage.getItem("pv_visitor_id");
-  if(!id){id="v_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,10);localStorage.setItem("pv_visitor_id",id)}
-  return id;
-})();
-const PV_SESSION_ID="s_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,8);
-
-function trackEvent(type,extra){
-  const payload=Object.assign({
-    visitorId:PV_VISITOR_ID,
-    sessionId:PV_SESSION_ID,
-    type,
-    userAgent:navigator.userAgent
-  },extra||{});
-  try{
-    const body=JSON.stringify(payload);
-    if(navigator.sendBeacon){
-      navigator.sendBeacon(SB_FUNCTIONS_URL+"/track-event",new Blob([body],{type:"application/json"}));
-    }else{
-      fetch(SB_FUNCTIONS_URL+"/track-event",{method:"POST",headers:{"Content-Type":"application/json"},body,keepalive:true}).catch(()=>{});
-    }
-  }catch(e){/* analytics must never break the app */}
+/* ===== RENDER ===== */
+const $=s=>document.querySelector(s);
+const path=$("#path"),panel=$("#panel");
+["Nursery","Primary"].forEach(g=>{
+  const box=document.createElement("div");box.className="group";
+  box.innerHTML=`<p>${g} section</p><div class="stars"></div>`;
+  CLASSES.forEach((c,i)=>{if(c.group!==g)return;
+    const b=document.createElement("button");b.className="sbtn";b.role="tab";b.dataset.i=i;
+    b.innerHTML=`<span>${c.icon}</span>${c.name}`;
+    b.onclick=()=>show(i);box.querySelector(".stars").append(b);});
+  path.append(box);
+});
+function show(i){
+  const c=CLASSES[i];
+  document.querySelectorAll(".sbtn").forEach(b=>b.setAttribute("aria-selected",b.dataset.i==i));
+  panel.style.setProperty("--c",c.color);
+  panel.innerHTML=`<div><h3>${c.name}</h3><span class="age">${c.age}</span><p>${c.about}</p><p style="margin-top:18px"><a class="btn btn-star" href="#contact" onclick="$('#classSelect').value='${c.name}'">Enquire about ${c.name}</a></p></div><div><h4>What children do</h4><ul>${c.learn.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
 }
+show(0);
+$("#classSelect").innerHTML=CLASSES.map(c=>`<option>${c.name}</option>`).join("");
+$("#day").innerHTML=DAY.map(([t,x])=>`<div><b>${t}</b><span>${x}</span></div>`).join("");
+$("#news").innerHTML=NEWS.map(n=>`<div class="ev"><div class="date">${n.d}<small>${n.m}</small></div><div><h3>${n.t}</h3><p>${n.s}</p></div></div>`).join("");
+$("#yr").textContent=new Date().getFullYear();
 
-let pvLastHeartbeat=Date.now();
-function pvHeartbeat(){
-  if(document.hidden)return;
-  const now=Date.now();
-  const seconds=Math.round((now-pvLastHeartbeat)/1000);
-  pvLastHeartbeat=now;
-  if(seconds>0) trackEvent("heartbeat",{seconds});
-}
-setInterval(pvHeartbeat,20000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)pvLastHeartbeat=Date.now()});
-window.addEventListener("beforeunload",pvHeartbeat);
-trackEvent("session_start");
+/* ===== NAV ===== */
+const menu=$("#menu"),burger=$("#burger");
+burger.onclick=()=>{const o=menu.classList.toggle("open");burger.setAttribute("aria-expanded",o);burger.textContent=o?"✕":"☰"};
+menu.querySelectorAll("a").forEach(a=>a.onclick=()=>{menu.classList.remove("open");burger.textContent="☰";burger.setAttribute("aria-expanded",false)});
+const links=[...document.querySelectorAll("a.l")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("section[id]").forEach(s=>io.observe(s));
 
-async function loadRecordsFromSupabase(){
-  try{
-    const res=await fetch(SB_URL+"/rest/v1/materials?select=*&order=created_at.desc&limit=500",{
-      headers:{"apikey":SB_ANON_KEY,"Authorization":"Bearer "+SB_ANON_KEY}
-    });
-    if(!res.ok) throw new Error("HTTP "+res.status);
-    const rows=await res.json();
-    records=rows.map(r=>({
-      id:r.id,
-      name:r.file_name,
-      subject:r.subject,
-      year:r.academic_year||"",
-      classLevel:r.class_level||"",
-      summary:r.summary||"",
-      hash:r.hash,
-      type:String(r.file_type||"").startsWith("image/")?"Image":"PDF",
-      mime:r.file_type,
-      size:r.file_size,
-      date:r.created_at,
-      extractedText:r.extracted_text_preview||""
-    }));
-    saveState();
-  }catch(e){
-    toast("Couldn't refresh from the Excel Examination Services server — showing the last saved copy.");
-  }
-  updateStats();
-}
-
-let records=JSON.parse(localStorage.getItem("pv_records")||"[]");
-let duplicates=Number(localStorage.getItem("pv_duplicates")||0);
-let pending=null;
-let contentMode="exams"; // exams = PDF material, images = image material
-let selectedYear="";      // blank = all exam years
-
-function saveState(){localStorage.setItem("pv_records",JSON.stringify(records));localStorage.setItem("pv_duplicates",duplicates)}
-function escapeHtml(x){return String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function recordIsImage(r){return String(r.type||"").toLowerCase()==="image" || String(r.mime||"").startsWith("image/")}
-function visibleRecords(){
-  if(contentMode==="images") return records.filter(recordIsImage);
-  return records.filter(r=>!recordIsImage(r) && (!selectedYear || String(r.year||"")===String(selectedYear)));
-}
-function subjectCards(target){
-  const visible=visibleRecords();
-  target.innerHTML=SUBJECTS.map((s,i)=>{
-    const count=visible.filter(r=>r.subject===s.name).length;
-    const modeText=contentMode==="images"?"images":"exam items";
-    return `<div class="subject" onclick="openSubjectBrowser('${s.name.replace(/'/g,"\\'")}')"><div class="subicon">${s.icon}</div><h3>${s.name}</h3><p>${s.desc}</p><span class="pill">${count} ${modeText}</span></div>`;
-  }).join("");
-}
-function updateStats(){
-  const n=visibleRecords().length;
-  document.getElementById("totalLabel").textContent=n+" item"+(n===1?"":"s");
-  subjectCards(document.getElementById("dashSubjects"));
-  updateHomeHeading();
-  populateYears();
-}
-function updateHomeHeading(){
-  const sub=document.querySelector("#dashboard .sectionHead p");
-  const title=document.querySelector("#dashboard .sectionHead h2");
-  if(contentMode==="images"){
-    title.textContent="Subjects — Images";
-    sub.textContent="Browse all uploaded images. Image years are shown, but do not filter the collection.";
-  }else if(selectedYear){
-    title.textContent="Subjects — "+selectedYear;
-    sub.textContent="Showing exam content for the selected academic year.";
-  }else{
-    title.textContent="Subjects";
-    sub.textContent="Showing exam content from every available year.";
-  }
-}
-function populateYears(){
-  const sel=document.getElementById("yearSelect");
-  if(!sel)return;
-  // Only list years actually present in uploaded content — no filled-in range of empty years.
-  const years=[...new Set(records.filter(r=>!recordIsImage(r)).map(r=>parseInt(r.year,10)).filter(y=>Number.isFinite(y)))].sort((a,b)=>b-a);
-  let opts=`<option value="">All years</option>`;
-  opts+=years.map(y=>`<option value="${y}" ${String(selectedYear)===String(y)?"selected":""}>${y}</option>`).join("");
-  sel.innerHTML=opts;
-}
-function toggleYearMenu(){
-  const sel=document.getElementById("yearSelect");
-  if(!sel)return;
-  sel.classList.toggle("open");
-  if(sel.classList.contains("open")) sel.focus();
-}
-function selectYear(year){
-  selectedYear=year;
-  contentMode="exams";
-  go("dashboard");
-  updateStats();
-  toggleSide(false);
-}
-function showImages(){
-  contentMode="images";
-  selectedYear="";
-  go("dashboard");
-  document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
-  document.getElementById("imagesNavButton").classList.add("active");
-  updateStats();
-  toggleSide(false);
-}
-function go(page){
-  if(page==="images"){showImages();return;}
-  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
-  const target=document.getElementById(page)||document.getElementById("dashboard");
-  target.classList.add("active");
-  document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
-  const homeBtn=document.querySelector('.nav button[data-page="dashboard"]');
-  if(homeBtn) homeBtn.classList.add("active");
-  let label=page==="dashboard"?"Home":"Home";
-  document.getElementById("crumb").textContent=label;
-  document.getElementById("title").textContent="Primary Subjects";
-  if(page==="dashboard")updateStats();
-}
-function openSubjectBrowser(subject){
-  closeViewer();
-  trackEvent("subject_view",{subject});
-  const list=visibleRecords().filter(r=>r.subject===subject);
-  let modal=document.getElementById("subjectBrowser");
-  if(!modal){modal=document.createElement("div");modal.id="subjectBrowser";modal.className="subject-browser";document.body.appendChild(modal)}
-  const groups={};
-  list.forEach(r=>{const year=String(r.year||"Year not specified");(groups[year]??=[]).push(r)});
-  const years=Object.keys(groups).sort((a,b)=>{
-    const na=/^\d{4}$/.test(a)?Number(a):-Infinity, nb=/^\d{4}$/.test(b)?Number(b):-Infinity; return nb-na;
-  });
-  modal.innerHTML=`<div class="subject-browser-sheet">
-    <div class="subject-browser-head"><button class="subject-back" onclick="closeSubjectBrowser()">‹</button><div><div class="subject-browser-kicker">${contentMode==="images"?"IMAGE CONTENT":"EXAM CONTENT"}</div><h2>${escapeHtml(subject)}</h2></div><button class="subject-close" onclick="closeSubjectBrowser()">×</button></div>
-    <div class="subject-browser-note">${contentMode==="images"?"All images are shown. Their years are labels only and do not filter them.":(selectedYear?`Only ${selectedYear} exam content is shown.`:"All exam years are shown, newest first.")}</div>
-    <div class="year-list">${years.length?years.map(y=>`<section class="year-section"><div class="year-heading"><span>${escapeHtml(y)}</span><small>${groups[y].length} item${groups[y].length===1?"":"s"}</small></div><div class="year-content">${groups[y].map(r=>`<div class="content-row" onclick="openViewer('${r.id}')"><div class="content-file">${recordIsImage(r)?"IMG":"PDF"}</div><div class="content-name"><b>${escapeHtml(r.name)}</b>${r.classLevel?`<small>${escapeHtml(r.classLevel)}</small>`:""}</div><span class="content-arrow">›</span></div>`).join("")}</div></section>`).join(""): `<div class="subject-empty"><div class="subject-empty-icon">📚</div><strong>No content yet</strong><span>Upload learning material to see it here.</span></div>`}</div>
-  </div>`;
-  modal.classList.add("open");
-}
-function closeSubjectBrowser(){const m=document.getElementById("subjectBrowser");if(m)m.classList.remove("open")}
-function openUpload(){document.getElementById("uploadModal").classList.add("show");resetModal()}
-function closeUpload(){document.getElementById("uploadModal").classList.remove("show")}
-function resetModal(){pending=null;document.getElementById("fileInfo").style.display="none";document.getElementById("scan").classList.remove("show");document.getElementById("result").classList.remove("show");document.getElementById("blockedResult").classList.remove("show");document.getElementById("saveBtn").style.display="";document.getElementById("saveBtn").disabled=true;document.getElementById("bar").style.width="0";document.getElementById("scanlog").textContent="";document.getElementById("scanPercent").textContent="0%"}
-function dropFile(e){e.preventDefault();document.getElementById("drop").classList.remove("drag");handleFile(e.dataTransfer.files[0])}
-
-/* ============================================================
-   Excel Examination Services upload engine
-   - Local fingerprinting + duplicate protection
-   - PDF text extraction
-   - Image OCR hook
-   - Metadata detection
-   - IndexedDB file storage
-   - Optional API pipeline (add endpoint + key when backend is ready)
-   ============================================================ */
-const PV_CONFIG = {
-  apiEndpoint: localStorage.getItem("pv_api_endpoint") || "",
-  apiKey: localStorage.getItem("pv_api_key") || "",
-  maxPdfPages: 30,
-  minYear: 2015
-};
-
-function saveConfig(endpoint,key){
-  PV_CONFIG.apiEndpoint=String(endpoint||"").trim();
-  PV_CONFIG.apiKey=String(key||"").trim();
-  localStorage.setItem("pv_api_endpoint",PV_CONFIG.apiEndpoint);
-  localStorage.setItem("pv_api_key",PV_CONFIG.apiKey);
-}
-
-async function sha256(file){
-  const b=await file.arrayBuffer();
-  const h=await crypto.subtle.digest("SHA-256",b);
-  return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("");
-}
-
-function sleep(ms){return new Promise(r=>setTimeout(r,ms))}
-function setScan(percent,message){
-  document.getElementById("bar").style.width=percent+"%";
-  document.getElementById("scanPercent").textContent=Math.round(percent)+"%";
-  const log=document.getElementById("scanlog");
-  log.innerHTML+=`<div>› ${escapeHtml(message)}</div>`;
-  log.scrollTop=log.scrollHeight;
-}
-
-function loadScript(src){
-  return new Promise((resolve,reject)=>{
-    const existing=document.querySelector(`script[data-pv-src="${src}"]`);
-    if(existing){existing.addEventListener("load",()=>resolve()); if(window.Tesseract||window.pdfjsLib)resolve(); return;}
-    const s=document.createElement("script");
-    s.src=src;s.async=true;s.dataset.pvSrc=src;
-    s.onload=()=>resolve();s.onerror=reject;document.head.appendChild(s);
-  });
-}
-
-async function ensurePdfEngine(){
-  if(window.pdfjsLib)return true;
-  try{
-    await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
-    if(window.pdfjsLib) window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-    return !!window.pdfjsLib;
-  }catch(e){return false}
-}
-
-async function extractPdfText(file){
-  if(!await ensurePdfEngine()) return "";
-  const data=await file.arrayBuffer();
-  const pdf=await window.pdfjsLib.getDocument({data}).promise;
-  let text="";
-  const pages=Math.min(pdf.numPages,PV_CONFIG.maxPdfPages);
-  for(let p=1;p<=pages;p++){
-    const page=await pdf.getPage(p);
-    const c=await page.getTextContent();
-    text+=" "+c.items.map(i=>i.str||"").join(" ");
-    if(p%3===0) setScan(25+(p/pages)*25,`Reading PDF page ${p} of ${pages}…`);
-  }
-  return text;
-}
-
-async function ocrImage(file){
-  try{
-    if(!window.Tesseract) await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
-    if(!window.Tesseract) return "";
-    const result=await window.Tesseract.recognize(file,"eng",{
-      logger:m=>{
-        if(m.status==="recognizing text" && typeof m.progress==="number"){
-          setScan(40+m.progress*30,`OCR scanning image… ${Math.round(m.progress*100)}%`);
-        }
-      }
-    });
-    return result?.data?.text||"";
-  }catch(e){
-    setScan(72,"OCR engine unavailable; continuing with file metadata.");
-    return "";
-  }
-}
-
-function detectMetadata(raw,type){
-  const low=raw.toLowerCase();
-  let best=SUBJECTS[0],bestScore=0;
-  SUBJECTS.forEach(s=>{
-    const score=s.keys.reduce((n,k)=>n+(low.includes(k.toLowerCase())?1:0),0);
-    if(score>bestScore){bestScore=score;best=s}
-  });
-  const years=[...raw.matchAll(/\b(20(?:1[5-9]|2[0-9]))\b/g)].map(x=>Number(x[1]));
-  const year=years.length?String(Math.max(...years)):"";
-  return {
-    subject:best.name,
-    year:type.startsWith("image/") ? year : year,
-    summary:best.name+" learning material"+(year?" for "+year:""),
-    confidence:bestScore>=2?"High":"Review recommended",
-    extractedText:raw.slice(0,12000)
-  };
-}
-
-async function callScanApi(file){
-  if(!PV_CONFIG.apiEndpoint || !PV_CONFIG.apiKey) return null;
-  const body=new FormData();
-  body.append("file",file);
-  body.append("source","PrimaryVault");
-  body.append("maxPages",String(PV_CONFIG.maxPdfPages));
-  const res=await fetch(PV_CONFIG.apiEndpoint,{
-    method:"POST",
-    headers:{"Authorization":"Bearer "+PV_CONFIG.apiKey},
-    body
-  });
-  if(!res.ok) throw new Error("API scan failed: "+res.status);
-  return await res.json();
-}
-
-async function handleFile(file){
-  if(!file)return;
-  const allowed=["application/pdf","image/jpeg","image/png","image/webp"];
-  if(!allowed.includes(file.type)){
-    toast("Please choose a PDF, JPG, JPEG, PNG or WEBP.");
-    return;
-  }
-
-  resetModal();
-  pending={file,hash:"",exists:false,detected:null,scanText:"",extractedTextPreview:""};
-  const info=document.getElementById("fileInfo");
-  info.style.display="block";
-  info.innerHTML=`<b>📎 ${escapeHtml(file.name)}</b><br><span style="color:#6b7280">${(file.size/1024/1024).toFixed(2)} MB • ${escapeHtml(file.type)}</span>`;
-
-  const scan=document.getElementById("scan");
-  scan.classList.add("show");
-  const log=document.getElementById("scanlog");
-  log.innerHTML="";
-  setScan(5,"File fingerprint created.");
-  await sleep(120);
-
-  // Local pass: pull whatever text we can in-browser (selectable PDF text, or
-  // OCR for images). This is sent along as a hint; it never decides
-  // duplicate/quality status on its own — the server re-checks everything.
-  let clientText="";
-  try{
-    setScan(15,"Reading file structure…");
-    if(file.type==="application/pdf"){
-      clientText=await extractPdfText(file);
-      setScan(45,clientText?"PDF text extracted locally.":"PDF contains little/no selectable text locally.");
-    }else{
-      setScan(20,"Preparing image for OCR…");
-      clientText=await ocrImage(file);
-    }
-  }catch(e){
-    setScan(45,"Local text extraction unavailable; continuing with server scan.");
-  }
-  pending.scanText=clientText;
-
-  setScan(55,"Sending fingerprint to Excel Examination Services server for verification…");
-  let scanResult;
-  try{
-    const form=new FormData();
-    form.append("file",file);
-    form.append("clientText",clientText||"");
-    const res=await fetch(SB_FUNCTIONS_URL+"/scan-material",{method:"POST",body:form});
-    scanResult=await res.json();
-  }catch(e){
-    setScan(60,"Could not reach the Excel Examination Services server. Check your connection and try again.");
-    toast("Scan failed — server unreachable.");
-    return;
-  }
-
-  if(scanResult.error){
-    setScan(60,"Scan error: "+scanResult.error);
-    toast("Scan failed: "+scanResult.error);
-    return;
-  }
-
-  pending.hash=scanResult.hash||"";
-  pending.extractedTextPreview=scanResult.extractedTextPreview||clientText;
-
-  if(scanResult.status==="duplicate"){
-    pending.exists=true;
-    setScan(100,"Duplicate fingerprint matched a file already in Excel Examination Services.");
-    const ex=scanResult.existing||{};
-    fillResult({subject:ex.subject||SUBJECTS[0].name,year:ex.academic_year||"",summary:ex.summary||"Existing material.",confidence:"Duplicate"},true);
-    return;
-  }
-  if(scanResult.status==="unsupported"||scanResult.status==="corrupt"){
-    setScan(100,scanResult.reason||scanResult.qualityNotes||"File failed the quality/corruption check.");
-    toast("File rejected: "+(scanResult.reason||scanResult.qualityNotes||"failed quality check"));
-    document.getElementById("saveBtn").disabled=true;
-    return;
-  }
-  if(scanResult.status==="blocked"){
-    const classLevel=scanResult.classLevel||"secondary-level";
-    setScan(100,"Blocked — detected as "+classLevel+" content.");
-    toast("File rejected: not primary-level content.");
-    showBlocked(scanResult.reason||"This looks like secondary-level content. Excel Examination Services only accepts Nursery to Primary Seven (PLE) material.",classLevel);
-    return;
-  }
-
-  setScan(85,"Detecting subject and academic year…");
-  await sleep(150);
-  if(scanResult.status==="low_text"){
-    setScan(95,scanResult.qualityNotes||"Low readable text detected — please review the details below before saving.");
-  }
-  setScan(100,"Scan complete. Review the detected information.");
-  fillResult(scanResult.detected,false,scanResult.status==="low_text"?scanResult.qualityNotes:"");
-}
-
-function showBlocked(reason,classLevel){
-  document.getElementById("blockedText").innerHTML=`<b>Detected class: ${escapeHtml(classLevel||"Secondary level")}</b>${escapeHtml(reason)}`;
-  document.getElementById("blockedResult").classList.add("show");
-  document.getElementById("saveBtn").style.display="none";
-  if(pending) pending.detected=null;
-}
-
-function fillResult(d,exists,qualityNote){
-  const sel=document.getElementById("detSubject");
-  sel.innerHTML=SUBJECTS.map(s=>`<option ${s.name===d.subject?"selected":""}>${s.name}</option>`).join("");
-  const clsSel=document.getElementById("detClassLevel");
-  clsSel.innerHTML=`<option value="">Not specified</option>`+PRIMARY_LEVELS.map(c=>`<option ${c===d.classLevel?"selected":""}>${c}</option>`).join("");
-  document.getElementById("detYear").value=d.year||"";
-  document.getElementById("detYearLabel").textContent=pending?.file?.type.startsWith("image/")?"YEAR LABEL (OPTIONAL)":"ACADEMIC YEAR";
-  document.getElementById("detSummary").value=d.summary||"";
-  const headerSub=document.getElementById("detHeaderSub");
-  headerSub.textContent=d.classLevel?`Detected as ${d.classLevel} • Review before storing`:"Class level not confidently detected — please confirm below";
-  const msg=document.getElementById("duplicateMessage");
-  if(exists){
-    duplicates++;
-    saveState();
-    msg.innerHTML="⚠️ <b>This exact file already exists on the server.</b> It will not be stored again. Please upload another one.";
-    document.getElementById("saveBtn").disabled=true;
-  }else{
-    const base=`✓ No exact duplicate found on the server. ${escapeHtml(d.confidence||"Review the detected information.")}`;
-    msg.innerHTML=qualityNote?`${base}<br>⚠️ ${escapeHtml(qualityNote)}`:base;
-    document.getElementById("saveBtn").disabled=false;
-  }
-  document.getElementById("blockedResult").classList.remove("show");
-  document.getElementById("saveBtn").style.display="";
-  document.getElementById("result").classList.add("show");
-  pending.detected=d;
-}
-
-const PV_DB="PrimaryVaultFiles";
-function openFileDB(){
-  return new Promise((resolve,reject)=>{
-    const req=indexedDB.open(PV_DB,1);
-    req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains("files"))req.result.createObjectStore("files",{keyPath:"id"})};
-    req.onsuccess=()=>resolve(req.result);
-    req.onerror=()=>reject(req.error);
-  });
-}
-async function storeFileBlob(id,file){
-  try{
-    const db=await openFileDB();
-    await new Promise((resolve,reject)=>{
-      const tx=db.transaction("files","readwrite");
-      tx.objectStore("files").put({id,blob:file});
-      tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
-    });
-    db.close();
-    return true;
-  }catch(e){return false}
-}
-
-async function saveDetected(){
-  if(!pending||pending.exists||!pending.detected)return;
-  const subject=document.getElementById("detSubject").value;
-  const year=document.getElementById("detYear").value.trim();
-  const summary=document.getElementById("detSummary").value.trim();
-  const isImage=pending.file.type.startsWith("image/");
-  const saveBtn=document.getElementById("saveBtn");
-  const original=saveBtn.textContent;
-  saveBtn.disabled=true;
-  saveBtn.textContent="Saving…";
-
-  try{
-    const form=new FormData();
-    form.append("file",pending.file);
-    form.append("subject",subject);
-    form.append("academicYear",year);
-    form.append("summary",summary);
-    form.append("confidence",pending.detected.confidence||"");
-    form.append("extractedTextPreview",(pending.extractedTextPreview||pending.scanText||"").slice(0,4000));
-    const res=await fetch(SB_FUNCTIONS_URL+"/save-material",{method:"POST",body:form});
-    const data=await res.json();
-
-    if(data.status==="blocked"){
-      toast("Rejected at save — not primary-level content.");
-      showBlocked(data.error||"This looks like secondary-level content and was not saved.","");
-      return;
-    }
-    if(!res.ok||data.status==="duplicate"){
-      toast(data.message||data.error||"Could not save — this file may already exist.");
-      saveBtn.disabled=false;
-      saveBtn.textContent=original;
-      return;
-    }
-
-    const r=data.record;
-    records.unshift({
-      id:r.id,
-      name:r.file_name,
-      subject:r.subject,
-      year:r.academic_year||"",
-      classLevel:r.class_level||"",
-      summary:r.summary||"",
-      hash:r.hash,
-      type:isImage?"Image":"PDF",
-      mime:r.file_type,
-      size:r.file_size,
-      date:r.created_at,
-      extractedText:r.extracted_text_preview||""
-    });
-    saveState();
-    contentMode=isImage?"images":"exams";
-    selectedYear="";
-    updateStats();
-    toast("Content scanned, verified and uploaded successfully.");
-    closeUpload();
-  }catch(e){
-    toast("Upload failed — check your connection and try again.");
-    saveBtn.disabled=false;
-    saveBtn.textContent=original;
-  }
-}
-
-/* Contact Us -> WhatsApp */
-function openContact(){
-  document.getElementById("contactModal").classList.add("show");
-}
-function closeContact(){
-  document.getElementById("contactModal").classList.remove("show");
-}
-async function sendMessage(){
-  const name=document.getElementById("contactName").value.trim();
-  const schoolId=document.getElementById("contactSchoolId").value.trim();
-  const message=document.getElementById("contactMessage").value.trim();
-
-  if(!name||!schoolId||!message){
-    toast("Please complete every required field.");
-    return;
-  }
-
-  const btn=document.getElementById("contactSendBtn");
-  const original=btn.textContent;
-  btn.disabled=true;
-  btn.textContent="Sending…";
-
-  try{
-    const res=await fetch(SB_FUNCTIONS_URL+"/send-message",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({name,schoolId,message,visitorId:PV_VISITOR_ID})
-    });
-    const data=await res.json();
-    if(!res.ok||data.status!=="sent"){
-      toast(data.error||"Could not send your message. Please try again.");
-      return;
-    }
-    toast("Message sent — the Excel Examination Services team will get back to you.");
-    document.getElementById("contactName").value="";
-    document.getElementById("contactSchoolId").value="";
-    document.getElementById("contactMessage").value="";
-    closeContact();
-  }catch(e){
-    toast("Couldn't reach the server — check your connection and try again.");
-  }finally{
-    btn.disabled=false;
-    btn.textContent=original;
-  }
-}
-
-/* Theme system */
-const PV_THEMES=[
-  {id:"default",name:"Primary",desc:"The original Excel Examination Services look",colors:["#11172d","#6c5ce7","#1bb88a"]},
-  {id:"midnight",name:"Midnight",desc:"Deep dark interface",colors:["#080b18","#8b7cf5","#24c99a"]},
-  {id:"forest",name:"Forest",desc:"Fresh green learning space",colors:["#12372b","#168b69","#32aa86"]},
-  {id:"ocean",name:"Ocean",desc:"Cool blue interface",colors:["#12324a","#2879c7","#54a0e8"]},
-  {id:"rose",name:"Rose",desc:"Soft warm appearance",colors:["#4b1f31","#c4577c","#e47c9e"]},
-  {id:"sunset",name:"Sunset",desc:"Warm orange appearance",colors:["#4b2417","#e36d3f","#f39a55"]},
-  {id:"lavender",name:"Lavender",desc:"Soft purple appearance",colors:["#29203f","#7657c9","#9b80eb"]},
-  {id:"sand",name:"Sand",desc:"Natural neutral appearance",colors:["#40362a","#9a7448","#bc9768"]},
-  {id:"slate",name:"Slate",desc:"Cool professional appearance",colors:["#263442","#465a70","#667b91"]}
-];
-
-function applyTheme(id){
-  const theme=PV_THEMES.find(t=>t.id===id)||PV_THEMES[0];
-  if(theme.id==="default") document.body.removeAttribute("data-theme");
-  else document.body.setAttribute("data-theme",theme.id);
-  localStorage.setItem("pv_theme",theme.id);
-  document.querySelectorAll(".themeCard").forEach(x=>x.classList.toggle("selected",x.dataset.theme===theme.id));
-}
-function openTheme(){
-  const grid=document.getElementById("themeGrid");
-  const current=localStorage.getItem("pv_theme")||"default";
-  grid.innerHTML=PV_THEMES.map(t=>`
-    <button type="button" class="themeCard ${t.id===current?"selected":""}" data-theme="${t.id}" onclick="applyTheme('${t.id}')">
-      <div class="themeSwatches">${t.colors.map(c=>`<span style="background:${c}"></span>`).join("")}</div>
-      <div class="themeName">${escapeHtml(t.name)}</div>
-      <div class="themeDesc">${escapeHtml(t.desc)}</div>
-    </button>`).join("");
-  document.getElementById("themeModal").classList.add("show");
-}
-function closeTheme(){document.getElementById("themeModal").classList.remove("show")}
-
-function initTheme(){
-  applyTheme(localStorage.getItem("pv_theme")||"default");
-}
-function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2800)}
-function toggleSide(force){const side=document.querySelector('.sidebar'),overlay=document.getElementById('navOverlay');if(!side)return;const open=force===undefined?!side.classList.contains('open'):!!force;side.classList.toggle('open',open);overlay.classList.toggle('open',open)}
-
-/* ============================================================
-   In-app viewer. There is no download button/link/href anywhere
-   in this app: content is fetched as raw bytes via a short-lived,
-   single-purpose token and rendered straight into <canvas>/<img>.
-   Hitting the streaming endpoint without a valid, fresh, matching
-   token returns a deliberately corrupted decoy file instead of an
-   error, so a stray/guessed request doesn't yield a usable file.
-   (Note: this deters casual copying — right-click, "Save As", a
-   guessed link — but no browser-based viewer can make content
-   100% uncopiable from someone deliberately using devtools.)
-   ============================================================ */
-let viewerState=null;
-
-function attachPinchZoomPan(container,contentEl){
-  let scale=1,minScale=1,maxScale=5,originX=0,originY=0,panX=0,panY=0;
-  let pointers=new Map(),startDist=0,startScale=1,lastTap=0;
-  function apply(){contentEl.style.transform=`translate(${panX}px,${panY}px) scale(${scale})`}
-  function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
-  function midpoint(a,b){return{x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
-  container.addEventListener("pointerdown",e=>{
-    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    if(pointers.size===2){
-      const [a,b]=[...pointers.values()];
-      startDist=dist(a,b);startScale=scale;
-    }
-  });
-  container.addEventListener("pointermove",e=>{
-    if(!pointers.has(e.pointerId))return;
-    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    if(pointers.size===2){
-      e.preventDefault();
-      const [a,b]=[...pointers.values()];
-      const d=dist(a,b);
-      if(startDist>0){
-        scale=Math.min(maxScale,Math.max(minScale,startScale*(d/startDist)));
-        apply();
-      }
-    }else if(pointers.size===1&&scale>1){
-      const p=[...pointers.values()][0];
-      if(e.buttons||e.pointerType==="touch"){
-        panX+=e.movementX||0;panY+=e.movementY||0;
-        apply();
-      }
-    }
-  });
-  function release(e){
-    pointers.delete(e.pointerId);
-    if(pointers.size<2)startDist=0;
-  }
-  container.addEventListener("pointerup",release);
-  container.addEventListener("pointercancel",release);
-  container.addEventListener("pointerleave",release);
-  container.addEventListener("dblclick",e=>{
-    scale=scale>1?1:2.2;panX=0;panY=0;apply();
-  });
-  container.addEventListener("wheel",e=>{
-    if(!e.ctrlKey)return;
-    e.preventDefault();
-    scale=Math.min(maxScale,Math.max(minScale,scale-e.deltaY*0.01));
-    apply();
-  },{passive:false});
-}
-
-async function fetchMaterialBytes(record){
-  const tokRes=await fetch(SB_FUNCTIONS_URL+"/request-view-token",{
-    method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({materialId:record.id})
-  });
-  const tok=await tokRes.json();
-  if(!tokRes.ok||!tok.token) throw new Error(tok.error||"Could not open a viewing session.");
-  const kind=recordIsImage(record)?"image":"pdf";
-  const streamUrl=SB_FUNCTIONS_URL+"/stream-material?id="+encodeURIComponent(record.id)+"&token="+encodeURIComponent(tok.token)+"&kind="+kind;
-  const fileRes=await fetch(streamUrl);
-  const buf=await fileRes.arrayBuffer();
-  const looksValid=fileRes.headers.get("Content-Disposition")==="inline";
-  if(!looksValid) throw new Error("Preview session expired — please reopen this item.");
-  return buf;
-}
-
-async function openViewer(id){
-  const record=records.find(r=>r.id===id);
-  if(!record){toast("Item not found.");return;}
-  closeSubjectBrowser();
-  trackEvent("content_open",{subject:record.subject,contentType:recordIsImage(record)?"image":"pdf",recordId:record.id});
-  viewerState={record};
-  const modal=document.getElementById("viewerModal");
-  const body=document.getElementById("viewerBody");
-  const loading=document.getElementById("viewerLoading");
-  document.getElementById("viewerName").textContent=record.name;
-  document.getElementById("viewerMeta").textContent=[record.subject,record.year].filter(Boolean).join(" • ");
-  document.getElementById("viewerPageInd").textContent="";
-  body.innerHTML="";
-  body.appendChild(loading);
-  loading.textContent="Preparing secure preview…";
-  modal.classList.add("show");
-  document.body.style.overflow="hidden";
-
-  try{
-    const buf=await fetchMaterialBytes(record);
-    if(recordIsImage(record)) await renderImageViewer(buf,body);
-    else await renderPdfViewer(buf,body);
-    loading.remove();
-  }catch(e){
-    loading.textContent="Couldn't open this file — "+(e.message||"please try again.");
-  }
-}
-
-function closeViewer(){
-  document.getElementById("viewerModal").classList.remove("show");
-  document.getElementById("viewerBody").innerHTML="";
-  document.body.style.overflow="";
-  viewerState=null;
-}
-
-async function renderImageViewer(buf,body){
-  const blob=new Blob([buf]);
-  const objUrl=URL.createObjectURL(blob);
-  const wrap=document.createElement("div");
-  wrap.className="viewerImgWrap";
-  wrap.style.cssText="flex:1;width:100%";
-  const img=document.createElement("img");
-  img.src=objUrl;
-  img.draggable=false;
-  img.oncontextmenu=()=>false;
-  img.onload=()=>URL.revokeObjectURL(objUrl);
-  wrap.appendChild(img);
-  body.appendChild(wrap);
-  body.style.padding="0";
-  attachPinchZoomPan(wrap,img);
-}
-
-async function renderPdfViewer(buf,body){
-  if(!await ensurePdfEngine()) throw new Error("PDF engine unavailable.");
-  const pdf=await window.pdfjsLib.getDocument({data:buf}).promise;
-  const pageInd=document.getElementById("viewerPageInd");
-  pageInd.textContent="Page 1 of "+pdf.numPages;
-  const wraps=[];
-  for(let p=1;p<=pdf.numPages;p++){
-    const page=await pdf.getPage(p);
-    const viewport=page.getViewport({scale:Math.min(2.2,(window.innerWidth||900)/page.getViewport({scale:1}).width*1.4)});
-    const canvas=document.createElement("canvas");
-    canvas.width=viewport.width;canvas.height=viewport.height;
-    canvas.oncontextmenu=()=>false;
-    const ctx=canvas.getContext("2d");
-    await page.render({canvasContext:ctx,viewport}).promise;
-    const wrap=document.createElement("div");
-    wrap.className="viewerPageWrap";
-    wrap.dataset.page=p;
-    wrap.appendChild(canvas);
-    attachPinchZoomPan(wrap,canvas);
-    body.appendChild(wrap);
-    wraps.push(wrap);
-  }
-  const io=new IntersectionObserver(entries=>{
-    entries.forEach(en=>{
-      if(en.isIntersecting){
-        pageInd.textContent="Page "+en.target.dataset.page+" of "+pdf.numPages;
-      }
-    });
-  },{root:body,threshold:0.55});
-  wraps.forEach(w=>io.observe(w));
-}
-
-document.querySelectorAll(".nav button[data-page]").forEach(b=>b.onclick=()=>{go(b.dataset.page);toggleSide(false)});
-updateStats();
-loadRecordsFromSupabase();
+/* ===== FORM (connect to your database/API here) ===== */
+$("#form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const data=Object.fromEntries(new FormData(e.target));
+  // TODO: await fetch("/api/enquiries",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+  console.log("Enquiry:",data);
+  $("#ok").style.display="block";e.target.reset();
+});
 </script>
-
-
-
-
-
-
-
-<div class="nav-overlay" id="navOverlay" onclick="toggleSide(false)"></div>
-
 </body>
 </html>
