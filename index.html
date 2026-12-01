@@ -154,6 +154,20 @@ footer.site b{font:800 1.3rem var(--head);color:var(--star)}
 .grad ul{list-style:none;padding:0;display:grid;gap:10px;margin:14px 0 20px}
 @media(max-width:860px){.grad{grid-template-columns:1fr}}
 .sky{display:none}
+
+.pathwrap{position:relative}
+.pathwrap::before,.pathwrap::after{content:"";position:absolute;top:0;bottom:0;width:70px;z-index:2;pointer-events:none;opacity:0;transition:opacity .2s}
+.pathwrap::before{left:0;background:linear-gradient(to right,var(--sky) 15%,transparent)}
+.pathwrap::after{right:0;background:linear-gradient(to left,var(--sky) 15%,transparent)}
+.pathwrap.can-left::before,.pathwrap.can-right::after{opacity:1}
+.arr{position:absolute;top:calc(50% + 12px);transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 1.7rem/1 var(--head);box-shadow:var(--shadow);cursor:pointer;display:none;padding:0 0 4px}
+.arr.prev{left:2px}.arr.next{right:2px}
+.pathwrap.can-left .prev,.pathwrap.can-right .next{display:block}
+.pathwrap.can-right .next{animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translate(5px,-50%)}}
+.hint{display:none;align-items:center;justify-content:center;gap:10px;margin-top:6px;font-weight:700;font-size:.92rem;color:var(--ink)}
+.hint b{color:var(--coral);letter-spacing:2px}
+.pathwrap.can-right+.hint{display:flex}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -222,7 +236,12 @@ footer.site b{font:800 1.3rem var(--head);color:var(--star)}
   <div class="wrap">
     <h2>Our classes</h2>
     <p class="lead">Choose a class to see who it is for and what children do there.</p>
-    <div class="path" role="tablist" aria-label="Classes" id="path"></div>
+    <div class="pathwrap" id="pathwrap">
+      <button class="arr prev" id="prev" type="button" aria-label="Show earlier classes">‹</button>
+      <div class="path" role="tablist" aria-label="Classes" id="path"></div>
+      <button class="arr next" id="next" type="button" aria-label="Show more classes">›</button>
+    </div>
+    <p class="hint" id="hint"><span>Swipe sideways: Primary 1 to Primary 5 are on the right</span><b aria-hidden="true">›››</b></p>
     <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
   </div>
 </section>
@@ -354,7 +373,7 @@ const path=$("#path"),panel=$("#panel");
   CLASSES.forEach((c,i)=>{if(c.group!==g)return;
     const b=document.createElement("button");b.className="sbtn";b.role="tab";b.dataset.i=i;
     b.innerHTML=`<span>${c.icon}</span>${c.name}`;
-    b.onclick=()=>show(i);box.querySelector(".stars").append(b);});
+    b.onclick=()=>{show(i);b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})};box.querySelector(".stars").append(b);});
   path.append(box);
 });
 function show(i){
@@ -364,6 +383,11 @@ function show(i){
   panel.innerHTML=`<div><h3>${c.name}</h3><span class="age">${c.age}</span><p>${c.about}</p><p style="margin-top:18px"><a class="btn btn-star" href="#contact" onclick="$('#classSelect').value='${c.name}'">Enquire about ${c.name}</a></p></div><div><h4>What children do</h4><ul>${c.learn.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
 }
 show(0);
+const pw=$("#pathwrap");
+function upd(){const m=path.scrollWidth-path.clientWidth;pw.classList.toggle("can-left",path.scrollLeft>8);pw.classList.toggle("can-right",path.scrollLeft<m-8)}
+path.addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);addEventListener("load",upd);upd();
+$("#next").onclick=()=>path.scrollBy({left:path.clientWidth*.7,behavior:"smooth"});
+$("#prev").onclick=()=>path.scrollBy({left:-path.clientWidth*.7,behavior:"smooth"});
 $("#classSelect").innerHTML=CLASSES.map(c=>`<option>${c.name}</option>`).join("");
 $("#day").innerHTML=DAY.map(([t,x])=>`<div><b>${t}</b><span>${x}</span></div>`).join("");
 $("#news").innerHTML=NEWS.map(n=>`<div class="ev"><div class="date">${n.d}<small>${n.m}</small></div><div><h3>${n.t}</h3><p>${n.s}</p></div></div>`).join("");
